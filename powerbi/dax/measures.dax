@@ -1,0 +1,1035 @@
+// E-Commerce Analytics Platform
+// Power BI DAX Measure Reference
+// Total measures: 86
+// Reference only; not a standalone DAX query.
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Active Customers Display =
+
+FORMAT(
+    COALESCE([Total Active Customers], 0),
+    "#,##0"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Average Customer Value =
+
+DIVIDE(
+    [Total Order Value],
+    [Total Active Customers],
+    0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Average Customer Value Display =
+
+"₹" &
+FORMAT(
+    DIVIDE([Average Customer Value], 100000),
+    "0.00"
+) & " L"
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Number
+// Format:
+
+Average Delivery Days =
+
+CALCULATE(
+    AVERAGE(FACT_DELIVERY[DELIVERY_DAYS]),
+    DIM_DELIVERY_STATUS[DELIVERY_STATUS] = "DELIVERED",
+    FACT_DELIVERY[DELIVERY_DAYS] >= 0,
+    NOT ISBLANK(FACT_DELIVERY[DELIVERY_DAYS])
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Average Delivery Days Display =
+
+        FORMAT([Average Delivery Days], "0.00") & " Days"
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Average Order Value =
+
+DIVIDE(
+    [Total Order Value],
+    [Total Orders],
+    0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Average Order Value Display =
+
+FORMAT(
+    DIVIDE([Average Order Value], 100000),
+    "₹0.00"
+) & " L"
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Average Order Value per Customer =
+
+DIVIDE(
+    [Total Order Value],
+    [Purchasing Customers],
+    0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Number
+// Format:
+
+Average Orders per Customer =
+
+DIVIDE(
+    [Total Orders],
+    [Purchasing Customers],
+    0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Average Selling Price =
+
+DIVIDE(
+    [Total Sales Amount],
+    [Total Quantity Sold],
+    0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Average Selling Price Display =
+
+"₹" & FORMAT(
+    [Average Selling Price],
+    "#,##0"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Cancelled Deliveries =
+
+CALCULATE(
+    [Total Deliveries],
+    DIM_DELIVERY_STATUS[DELIVERY_STATUS] = "CANCELLED"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Cancelled Orders =
+
+CALCULATE(
+    [Total Orders],
+    DIM_ORDER_STATUS[ORDER_STATUS] = "CANCELLED"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Collections by Payment Date =
+
+CALCULATE(
+    [Total Collections],
+    USERELATIONSHIP(
+        FACT_PAYMENTS[PAYMENT_DATE_KEY],
+        DIM_DATE[DATE_KEY]
+    )
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Collections Display =
+
+FORMAT(
+    DIVIDE([Total Collections], 10000000),
+    "₹0.00"
+) & " Cr"
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Collections_Display =
+
+"₹" &
+FORMAT(
+    DIVIDE(COALESCE([Total Collections], 0), 10000000),
+    "0.00"
+) & " Cr"
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Delivered Orders =
+
+CALCULATE(
+    [Total Orders],
+    DIM_ORDER_STATUS[ORDER_STATUS] = "DELIVERED"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Delivered Shipments =
+
+CALCULATE(
+    [Total Deliveries],
+    DIM_DELIVERY_STATUS[DELIVERY_STATUS] = "DELIVERED"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Delivered Shipments by Delivery Date =
+
+        CALCULATE(
+            [Delivered Shipments],
+            USERELATIONSHIP(
+                FACT_DELIVERY[DELIVERY_DATE_KEY],
+                DIM_DATE[DATE_KEY]
+            )
+        )
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Delivered Shipments Display =
+
+        FORMAT([Delivered Shipments], "#,##0")
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Number
+// Format:
+
+Delivery Success Rate =
+
+DIVIDE(
+    [Delivered Shipments],
+    [Total Deliveries],
+    0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Delivery Success Rate Display =
+
+        FORMAT([Delivery Success Rate], "0.00%")
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Failed Amount =
+
+CALCULATE(
+    [Total Payment Amount],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = "FAILED"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Failed Amount Display =
+
+"₹" &
+FORMAT(
+    DIVIDE(COALESCE([Failed Amount], 0), 10000000),
+    "0.00"
+) & " Cr"
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Failed Payment Amount =
+
+CALCULATE(
+    [Total Payment Amount],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = "FAILED"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Failed Payments =
+
+CALCULATE(
+    [Total Payments],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = "FAILED"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+In Transit Deliveries =
+
+CALCULATE(
+    [Total Deliveries],
+    DIM_DELIVERY_STATUS[DELIVERY_STATUS] = "IN TRANSIT"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+In Transit Deliveries Display =
+
+        FORMAT([In Transit Deliveries], "#,##0")
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Measure =
+BLANK()
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Number
+// Format:
+
+Monthly Sales Growth % =
+
+VAR PreviousSales =
+    [Previous Month Sales]
+RETURN
+    IF(
+        NOT ISBLANK(PreviousSales)
+            && PreviousSales <> 0,
+        DIVIDE(
+            [Total Sales Amount] - PreviousSales,
+            PreviousSales
+        )
+    )
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+One Time Customers =
+
+[Total Active Customers] - [Repeat Customers]
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Number
+// Format:
+
+Order Cancellation Rate =
+
+DIVIDE(
+    [Cancelled Orders],
+    [Total Orders],
+    0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Number
+// Format:
+
+Order Completion Rate =
+
+DIVIDE(
+    [Delivered Orders],
+    [Total Orders],
+    0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Order Items Display =
+
+FORMAT([Total Order Items], "#,##0")
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Order Value Display =
+
+FORMAT(
+    DIVIDE([Total Order Value], 10000000),
+    "₹0.00"
+) & " Cr"
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Number
+// Format:
+
+Payment Collection Rate =
+
+DIVIDE(
+    [Successful Payment Amount],
+    [Total Payment Amount],
+    0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Number
+// Format:
+
+Payment Failure Rate =
+
+DIVIDE(
+    [Failed Payments],
+    [Total Payments],
+    0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Number
+// Format:
+
+Payment Success Rate =
+
+DIVIDE(
+    [Successful Payments],
+    [Total Payments],
+    0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Payment Success Rate Display =
+
+FORMAT(
+    [Payment Success Rate],
+    "0.00%"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Payments by Payment Date =
+
+CALCULATE(
+    [Total Payment Amount],
+    USERELATIONSHIP(
+        FACT_PAYMENTS[PAYMENT_DATE_KEY],
+        DIM_DATE[DATE_KEY]
+    )
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Pending Amount =
+
+CALCULATE(
+    [Total Payment Amount],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = "PENDING"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Pending Amount Display =
+
+"₹" &
+FORMAT(
+    DIVIDE(COALESCE([Pending Amount], 0), 10000000),
+    "0.00"
+) & " Cr"
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Pending Deliveries =
+
+CALCULATE(
+    [Total Deliveries],
+    DIM_DELIVERY_STATUS[DELIVERY_STATUS] = "PENDING"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Pending Deliveries Display =
+
+        FORMAT([Pending Deliveries], "#,##0")
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Pending Payment Amount =
+
+CALCULATE(
+    [Total Payment Amount],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = "PENDING"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Pending Payments =
+
+CALCULATE(
+    [Total Payments],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = "PENDING"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Previous Month Sales =
+
+VAR CurrentDate =
+    MAX(DIM_DATE[FULL_DATE])
+VAR StartDate =
+    EOMONTH(CurrentDate, -2) + 1
+VAR EndDate =
+    EOMONTH(CurrentDate, -1)
+RETURN
+    IF(
+        HASONEVALUE(DIM_DATE[YEAR_MONTH])
+            && NOT ISBLANK(CurrentDate),
+        CALCULATE(
+            [Total Sales Amount],
+            FILTER(
+                ALL(DIM_DATE),
+                DIM_DATE[FULL_DATE] >= StartDate
+                    && DIM_DATE[FULL_DATE] <= EndDate
+            )
+        )
+    )
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Previous Year Sales =
+
+VAR CurrentYear =
+    SELECTEDVALUE(DIM_DATE[YEAR_NUMBER])
+RETURN
+    IF(
+        NOT ISBLANK(CurrentYear)
+            && CurrentYear > 0,
+        CALCULATE(
+            [Total Sales Amount],
+            FILTER(
+                ALL(DIM_DATE),
+                DIM_DATE[YEAR_NUMBER] = CurrentYear - 1
+            )
+        )
+    )
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Processing Orders =
+
+CALCULATE(
+    [Total Orders],
+    DIM_ORDER_STATUS[ORDER_STATUS] = "PROCESSING"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Products Sold =
+
+DISTINCTCOUNT(FACT_SALES[PRODUCT_ID])
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Purchasing Customers =
+
+DISTINCTCOUNT(FACT_ORDERS[CUSTOMER_ID])
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Quantity Sold Display =
+
+FORMAT([Total Quantity Sold], "#,##0")
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Number
+// Format:
+
+Repeat Customer Rate =
+
+DIVIDE(
+    [Repeat Customers],
+    [Purchasing Customers],
+    0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Repeat Customer Rate Display =
+
+FORMAT([Repeat Customer Rate], "0.00%")
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Repeat Customers =
+
+COUNTROWS(
+    FILTER(
+        VALUES(FACT_ORDERS[CUSTOMER_ID]),
+        CALCULATE([Total Orders]) > 1
+    )
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Repeat Customers Display =
+
+FORMAT([Repeat Customers], "#,##0")
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Sales Amount Display =
+
+"₹" & FORMAT(
+    DIVIDE([Total Sales Amount], 10000000),
+    "0.00"
+) & " Cr"
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Shipments by Delivery Date =
+
+CALCULATE(
+    [Delivered Shipments],
+    USERELATIONSHIP(
+        FACT_DELIVERY[DELIVERY_DATE_KEY],
+        DIM_DATE[DATE_KEY]
+    )
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Shipped Orders =
+
+CALCULATE(
+    [Total Orders],
+    DIM_ORDER_STATUS[ORDER_STATUS] = "SHIPPED"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Stock Quantity Display =
+
+FORMAT([Total Stock Quantity], "#,##0")
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Successful Payment Amount =
+
+CALCULATE(
+    [Total Payment Amount],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = "SUCCESS"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Successful Payments =
+
+CALCULATE(
+    [Total Payments],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = "SUCCESS"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Active Customers =
+
+DISTINCTCOUNTNOBLANK(FACT_ORDERS[CUSTOMER_ID])
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Active Products =
+
+CALCULATE(
+    DISTINCTCOUNT(DIM_PRODUCT[PRODUCT_ID]),
+    DIM_PRODUCT[IS_CURRENT] = TRUE(),
+    DIM_PRODUCT[IS_DELETED] = FALSE(),
+    DIM_PRODUCT[PRODUCT_KEY] <> 0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Available Stock =
+
+CALCULATE(
+    SUM(DIM_PRODUCT[STOCK_QUANTITY]),
+    DIM_PRODUCT[IS_CURRENT] = TRUE(),
+    DIM_PRODUCT[IS_DELETED] = FALSE(),
+    DIM_PRODUCT[PRODUCT_KEY] <> 0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Total Collections =
+
+CALCULATE(
+    SUM(FACT_PAYMENTS[PAYMENT_AMOUNT]),
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = "SUCCESS"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Customers =
+
+CALCULATE(
+    DISTINCTCOUNTNOBLANK(DIM_CUSTOMER[CUSTOMER_ID]),
+    DIM_CUSTOMER[IS_CURRENT] = TRUE(),
+    DIM_CUSTOMER[IS_DELETED] = FALSE(),
+    DIM_CUSTOMER[CUSTOMER_KEY] <> 0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Total Customers Display =
+
+FORMAT([Total Customers], "#,##0")
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Deliveries =
+
+DISTINCTCOUNT(FACT_DELIVERY[DELIVERY_ID])
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Order Items =
+
+COUNTROWS(FACT_SALES)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Total Order Value =
+
+SUM(FACT_ORDERS[TOTAL_AMOUNT])
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Orders =
+
+DISTINCTCOUNT(FACT_ORDERS[ORDER_ID])
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Total Orders Display =
+
+FORMAT([Total Orders], "#,##0")
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Total Payment Amount =
+
+SUM(FACT_PAYMENTS[PAYMENT_AMOUNT])
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Total Payment Amount Display =
+
+"₹" &
+FORMAT(
+    DIVIDE(COALESCE([Total Payment Amount], 0), 10000000),
+    "0.00"
+) & " Cr"
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Payments =
+
+DISTINCTCOUNT(FACT_PAYMENTS[PAYMENT_ID])
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Quantity Sold =
+
+SUM(FACT_SALES[QUANTITY])
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Total Sales Amount =
+
+SUM(FACT_SALES[SALES_AMOUNT])
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Currency
+// Format:
+
+Total Sales in Crores =
+
+DIVIDE([Total Sales Amount], 10000000, 0)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Sales Transactions =
+
+COUNTROWS(FACT_SALES)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Shipments =
+
+        COUNTROWS(FACT_DELIVERY)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Total Shipments Display =
+
+        FORMAT([Total Shipments], "#,##0")
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Stock Quantity =
+
+CALCULATE(
+    SUM(DIM_PRODUCT[STOCK_QUANTITY]),
+    DIM_PRODUCT[IS_CURRENT] = TRUE(),
+    DIM_PRODUCT[IS_DELETED] = FALSE(),
+    DIM_PRODUCT[PRODUCT_KEY] <> 0
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Integer
+// Format:
+
+Total Transactions =
+
+COUNTROWS(FACT_PAYMENTS)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Text
+// Format:
+
+Total Transactions Display =
+
+FORMAT(
+    COALESCE([Total Transactions], 0),
+    "#,##0"
+)
+
+// =================================================================
+// Table: _MEASURES
+// Data type: Number
+// Format:
+
+YoY Sales Growth % =
+
+VAR PreviousSales =
+    [Previous Year Sales]
+VAR CurrentYear =
+    SELECTEDVALUE(DIM_DATE[YEAR_NUMBER])
+VAR CurrentSales =
+    CALCULATE(
+        [Total Sales Amount],
+        FILTER(
+            ALL(DIM_DATE),
+            DIM_DATE[YEAR_NUMBER] = CurrentYear
+        )
+    )
+RETURN
+    IF(
+        NOT ISBLANK(PreviousSales)
+            && PreviousSales <> 0,
+        DIVIDE(
+            CurrentSales - PreviousSales,
+            PreviousSales
+        )
+    )

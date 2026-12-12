@@ -1,0 +1,172 @@
+[
+  {
+    "From_Table": "FACT_DELIVERY",
+    "From_Column": "COURIER_KEY",
+    "To_Table": "DIM_COURIER",
+    "To_Column": "COURIER_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_DELIVERY",
+    "From_Column": "CUSTOMER_KEY",
+    "To_Table": "DIM_CUSTOMER",
+    "To_Column": "CUSTOMER_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_DELIVERY",
+    "From_Column": "DELIVERY_DATE_KEY",
+    "To_Table": "DIM_DATE",
+    "To_Column": "DATE_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "false"
+  },
+  {
+    "From_Table": "FACT_DELIVERY",
+    "From_Column": "ORDER_DATE_KEY",
+    "To_Table": "DIM_DATE",
+    "To_Column": "DATE_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_DELIVERY",
+    "From_Column": "DELIVERY_STATUS_KEY",
+    "To_Table": "DIM_DELIVERY_STATUS",
+    "To_Column": "DELIVERY_STATUS_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_ORDERS",
+    "From_Column": "CUSTOMER_KEY",
+    "To_Table": "DIM_CUSTOMER",
+    "To_Column": "CUSTOMER_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_ORDERS",
+    "From_Column": "ORDER_DATE_KEY",
+    "To_Table": "DIM_DATE",
+    "To_Column": "DATE_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_ORDERS",
+    "From_Column": "ORDER_STATUS_KEY",
+    "To_Table": "DIM_ORDER_STATUS",
+    "To_Column": "ORDER_STATUS_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_PAYMENTS",
+    "From_Column": "CUSTOMER_KEY",
+    "To_Table": "DIM_CUSTOMER",
+    "To_Column": "CUSTOMER_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_PAYMENTS",
+    "From_Column": "PAYMENT_DATE_KEY",
+    "To_Table": "DIM_DATE",
+    "To_Column": "DATE_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "false"
+  },
+  {
+    "From_Table": "FACT_PAYMENTS",
+    "From_Column": "ORDER_DATE_KEY",
+    "To_Table": "DIM_DATE",
+    "To_Column": "DATE_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_PAYMENTS",
+    "From_Column": "PAYMENT_METHOD_KEY",
+    "To_Table": "DIM_PAYMENT_METHOD",
+    "To_Column": "PAYMENT_METHOD_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_PAYMENTS",
+    "From_Column": "PAYMENT_STATUS_KEY",
+    "To_Table": "DIM_PAYMENT_STATUS",
+    "To_Column": "PAYMENT_STATUS_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_SALES",
+    "From_Column": "CUSTOMER_KEY",
+    "To_Table": "DIM_CUSTOMER",
+    "To_Column": "CUSTOMER_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_SALES",
+    "From_Column": "ORDER_DATE_KEY",
+    "To_Table": "DIM_DATE",
+    "To_Column": "DATE_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_SALES",
+    "From_Column": "ORDER_STATUS_KEY",
+    "To_Table": "DIM_ORDER_STATUS",
+    "To_Column": "ORDER_STATUS_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  },
+  {
+    "From_Table": "FACT_SALES",
+    "From_Column": "PRODUCT_KEY",
+    "To_Table": "DIM_PRODUCT",
+    "To_Column": "PRODUCT_KEY",
+    "From_Cardinality": "Many",
+    "To_Cardinality": "One",
+    "Cross_Filter": "OneDirection",
+    "Is_Active": "true"
+  }
+]

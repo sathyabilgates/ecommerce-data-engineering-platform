@@ -1,0 +1,26 @@
+{
+  "roles": {
+    "ECOMMERCE_ETL_ROLE": {
+      "original": 335,
+      "retained": 76,
+      "excluded": 259
+    },
+    "ECOMMERCE_PYTHON_ROLE": {
+      "original": 11,
+      "retained": 7,
+      "excluded": 4
+    },
+    "ECOMMERCE_BI_ROLE": {
+      "original": 15,
+      "retained": 15,
+      "excluded": 0
+    }
+  },
+  "storage_integration_enabled": true,
+  "storage_provider": "AZURE",
+  "database_future_grants": 0,
+  "named_stages": 0,
+  "named_file_formats": 0,
+  "service_authentication": "Key-pair authentication",
+  "status": "Reference inventory; deployment review pending"
+}

@@ -1,0 +1,7 @@
+-- PORTFOLIO REFERENCE ONLY
+-- DO NOT EXECUTE DIRECTLY.
+-- Contains CREATE OR REPLACE definitions.
+-- Review dependencies and deployment order.
+-- Use an isolated development environment.
+
+create or replace schema ECOMMERCE_DB.PUBLIC;

@@ -1,0 +1,43 @@
+{
+  "name": "DS_CDC_MANIFEST_JSON1",
+  "properties": {
+    "additionalProperties": null,
+    "annotations": [],
+    "compression": null,
+    "description": null,
+    "encodingName": null,
+    "folder": null,
+    "linkedServiceName": {
+      "parameters": null,
+      "referenceName": "LS_ADLS_ECOMMERCE",
+      "type": "LinkedServiceReference"
+    },
+    "location": {
+      "additionalProperties": null,
+      "fileName": {
+        "type": "Expression",
+        "value": "@dataset().p_file_name"
+      },
+      "fileSystem": "incremental",
+      "folderPath": {
+        "type": "Expression",
+        "value": "@dataset().p_folder_path"
+      },
+      "type": "AzureBlobFSLocation"
+    },
+    "parameters": {
+      "p_file_name": {
+        "defaultValue": null,
+        "type": "string"
+      },
+      "p_folder_path": {
+        "defaultValue": null,
+        "type": "string"
+      }
+    },
+    "schema": {},
+    "structure": null,
+    "type": "Json"
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

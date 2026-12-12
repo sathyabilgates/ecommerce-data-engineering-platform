@@ -1,0 +1,45 @@
+{
+  "name": "LS_SNOWFLAKE_ECOMMERCE_SECURE",
+  "properties": {
+    "accountIdentifier": "KTZHEKI-BP53581",
+    "additionalProperties": null,
+    "annotations": [],
+    "authenticationType": "KeyPair",
+    "clientId": null,
+    "clientSecret": null,
+    "connectVia": null,
+    "database": "ECOMMERCE_DB",
+    "description": null,
+    "encryptedCredential": null,
+    "host": null,
+    "parameters": null,
+    "password": null,
+    "privateKey": {
+      "secretName": "<CONFIGURE_SECURELY>",
+      "secretVersion": null,
+      "store": {
+        "parameters": null,
+        "referenceName": "LS_KEYVAULT_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "type": "AzureKeyVaultSecret"
+    },
+    "privateKeyPassphrase": {
+      "secretName": "<CONFIGURE_SECURELY>",
+      "secretVersion": null,
+      "store": {
+        "parameters": null,
+        "referenceName": "LS_KEYVAULT_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "type": "AzureKeyVaultSecret"
+    },
+    "scope": null,
+    "tenantId": null,
+    "type": "SnowflakeV2",
+    "user": "<CONFIGURE_ENVIRONMENT>",
+    "version": "1.1",
+    "warehouse": "ECOMMERCE_WH"
+  },
+  "type": "Microsoft.DataFactory/factories/linkedservices"
+}

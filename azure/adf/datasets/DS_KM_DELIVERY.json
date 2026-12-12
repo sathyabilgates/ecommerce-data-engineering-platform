@@ -1,0 +1,35 @@
+{
+  "name": "DS_KM_DELIVERY",
+  "properties": {
+    "additionalProperties": null,
+    "annotations": [],
+    "columnDelimiter": ",",
+    "compressionCodec": null,
+    "compressionLevel": null,
+    "description": "delivery_key_mapping.csv",
+    "encodingName": null,
+    "escapeChar": "\\",
+    "firstRowAsHeader": true,
+    "folder": null,
+    "linkedServiceName": {
+      "parameters": null,
+      "referenceName": "LS_ADLS_ECOMMERCE",
+      "type": "LinkedServiceReference"
+    },
+    "location": {
+      "additionalProperties": null,
+      "fileName": "delivery_key_mapping.csv",
+      "fileSystem": "processed",
+      "folderPath": "key_mapping",
+      "type": "AzureBlobFSLocation"
+    },
+    "nullValue": null,
+    "parameters": null,
+    "quoteChar": "\"",
+    "rowDelimiter": null,
+    "schema": [],
+    "structure": null,
+    "type": "DelimitedText"
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

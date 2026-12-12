@@ -1,0 +1,17 @@
+{
+  "storage_account": "<STORAGE_ACCOUNT>",
+  "kind": "StorageV2",
+  "sku": "Standard_LRS",
+  "hierarchical_namespace": true,
+  "https_only": true,
+  "minimum_tls_version": "TLS1_2",
+  "public_blob_access": false,
+  "containers": [
+    "raw",
+    "processed",
+    "incremental",
+    "rejected",
+    "stage",
+    "logs"
+  ]
+}

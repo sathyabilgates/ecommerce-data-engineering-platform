@@ -1,0 +1,413 @@
+-- PORTFOLIO REFERENCE ONLY
+-- DO NOT EXECUTE DIRECTLY.
+-- Contains CREATE OR REPLACE definitions.
+-- Review dependencies and deployment order.
+-- Use an isolated development environment.
+
+create or replace schema ECOMMERCE_DB.DATA_QUALITY;
+
+create or replace TABLE ECOMMERCE_DB.DATA_QUALITY.DQ_CHECK_RESULTS (
+	DQ_RUN_ID VARCHAR(100) NOT NULL,
+	CHECK_NAME VARCHAR(150) NOT NULL,
+	CHECK_CATEGORY VARCHAR(50) NOT NULL,
+	SEVERITY VARCHAR(20) NOT NULL,
+	ACTUAL_VALUE NUMBER(38,6),
+	EXPECTED_VALUE NUMBER(38,6),
+	CHECK_STATUS VARCHAR(20) NOT NULL,
+	CHECKED_AT TIMESTAMP_NTZ(9) DEFAULT CURRENT_TIMESTAMP(),
+	primary key (DQ_RUN_ID, CHECK_NAME)
+);
+create or replace TABLE ECOMMERCE_DB.DATA_QUALITY.DQ_RULES (
+	RULE_ID NUMBER(38,0) NOT NULL,
+	CHECK_NAME VARCHAR(150) NOT NULL,
+	CHECK_CATEGORY VARCHAR(50) NOT NULL,
+	SEVERITY VARCHAR(20) NOT NULL,
+	CHECK_SQL VARCHAR(16777216) NOT NULL,
+	EXPECTED_VALUE NUMBER(38,6) DEFAULT 0,
+	IS_ACTIVE BOOLEAN DEFAULT TRUE,
+	primary key (RULE_ID)
+);
+create or replace TABLE ECOMMERCE_DB.DATA_QUALITY.DQ_RUN_AUDIT (
+	DQ_RUN_ID VARCHAR(100) NOT NULL,
+	RUN_STATUS VARCHAR(30) NOT NULL,
+	TOTAL_CHECKS NUMBER(38,0) DEFAULT 0,
+	PASSED_CHECKS NUMBER(38,0) DEFAULT 0,
+	FAILED_CHECKS NUMBER(38,0) DEFAULT 0,
+	CRITICAL_FAILURES NUMBER(38,0) DEFAULT 0,
+	WARNING_FAILURES NUMBER(38,0) DEFAULT 0,
+	STARTED_AT TIMESTAMP_NTZ(9) DEFAULT CURRENT_TIMESTAMP(),
+	COMPLETED_AT TIMESTAMP_NTZ(9),
+	ERROR_MESSAGE VARCHAR(16777216),
+	primary key (DQ_RUN_ID)
+);
+create or replace view ECOMMERCE_DB.DATA_QUALITY.VW_DQ_LATEST_FAILURES(
+	DQ_RUN_ID,
+	CHECK_NAME,
+	CHECK_CATEGORY,
+	SEVERITY,
+	ACTUAL_VALUE,
+	EXPECTED_VALUE,
+	CHECK_STATUS,
+	CHECKED_AT
+) as
+
+SELECT
+    R.DQ_RUN_ID,
+    R.CHECK_NAME,
+    R.CHECK_CATEGORY,
+    R.SEVERITY,
+    R.ACTUAL_VALUE,
+    R.EXPECTED_VALUE,
+    R.CHECK_STATUS,
+    R.CHECKED_AT
+
+FROM DATA_QUALITY.DQ_CHECK_RESULTS R
+
+JOIN DATA_QUALITY.VW_DQ_LATEST_RUN A
+  ON R.DQ_RUN_ID = A.DQ_RUN_ID
+
+WHERE R.CHECK_STATUS = 'FAIL';
+create or replace view ECOMMERCE_DB.DATA_QUALITY.VW_DQ_LATEST_RUN(
+	DQ_RUN_ID,
+	RUN_STATUS,
+	TOTAL_CHECKS,
+	PASSED_CHECKS,
+	FAILED_CHECKS,
+	CRITICAL_FAILURES,
+	WARNING_FAILURES,
+	DATA_QUALITY_SCORE_PCT,
+	STARTED_AT,
+	COMPLETED_AT,
+	EXECUTION_SECONDS,
+	ERROR_MESSAGE
+) as
+
+SELECT
+    DQ_RUN_ID,
+    RUN_STATUS,
+    TOTAL_CHECKS,
+    PASSED_CHECKS,
+    FAILED_CHECKS,
+    CRITICAL_FAILURES,
+    WARNING_FAILURES,
+
+    ROUND(
+        PASSED_CHECKS * 100.0 /
+        NULLIF(TOTAL_CHECKS,0),2
+    ) AS DATA_QUALITY_SCORE_PCT,
+
+    STARTED_AT,
+    COMPLETED_AT,
+
+    DATEDIFF(
+        SECOND,
+        STARTED_AT,
+        COMPLETED_AT
+    ) AS EXECUTION_SECONDS,
+
+    ERROR_MESSAGE
+
+FROM DATA_QUALITY.DQ_RUN_AUDIT
+
+QUALIFY ROW_NUMBER() OVER
+(
+    ORDER BY STARTED_AT DESC,DQ_RUN_ID DESC
+) = 1;
+create or replace view ECOMMERCE_DB.DATA_QUALITY.VW_DQ_RUN_HISTORY(
+	DQ_RUN_ID,
+	RUN_DATE,
+	STARTED_AT,
+	COMPLETED_AT,
+	RUN_STATUS,
+	TOTAL_CHECKS,
+	PASSED_CHECKS,
+	FAILED_CHECKS,
+	CRITICAL_FAILURES,
+	WARNING_FAILURES,
+	DATA_QUALITY_SCORE_PCT,
+	EXECUTION_SECONDS
+) as
+
+SELECT
+    DQ_RUN_ID,
+    STARTED_AT::DATE AS RUN_DATE,
+    STARTED_AT,
+    COMPLETED_AT,
+    RUN_STATUS,
+    TOTAL_CHECKS,
+    PASSED_CHECKS,
+    FAILED_CHECKS,
+    CRITICAL_FAILURES,
+    WARNING_FAILURES,
+
+    ROUND(
+        PASSED_CHECKS * 100.0 /
+        NULLIF(TOTAL_CHECKS,0),2
+    ) AS DATA_QUALITY_SCORE_PCT,
+
+    DATEDIFF(
+        SECOND,
+        STARTED_AT,
+        COMPLETED_AT
+    ) AS EXECUTION_SECONDS
+
+FROM DATA_QUALITY.DQ_RUN_AUDIT;
+CREATE OR REPLACE PROCEDURE ECOMMERCE_DB.DATA_QUALITY.SP_RUN_DATA_QUALITY()
+RETURNS VARIANT
+LANGUAGE JAVASCRIPT
+EXECUTE AS OWNER
+AS '
+
+function execute(sql, binds) {
+    return snowflake.createStatement({
+        sqlText: sql,
+        binds: binds || []
+    }).execute();
+}
+
+function scalar(sql, binds) {
+    var rs = execute(sql, binds);
+
+    if (!rs.next()) {
+        throw new Error("Expected scalar result");
+    }
+
+    var value = rs.getColumnValue(1);
+
+    if (rs.next()) {
+        throw new Error("Multiple rows returned by DQ rule");
+    }
+
+    return value;
+}
+
+var runId = scalar("SELECT UUID_STRING()");
+
+var totalChecks = 0;
+var passedChecks = 0;
+var failedChecks = 0;
+var criticalFailures = 0;
+var warningFailures = 0;
+
+var transactionStarted = false;
+var auditCreated = false;
+var activeRule = null;
+
+try {
+
+    var running = scalar(`
+        SELECT COUNT(*)
+        FROM ECOMMERCE_DB.DATA_QUALITY.DQ_RUN_AUDIT
+        WHERE RUN_STATUS = ''RUNNING''
+    `);
+
+    if (Number(running) !== 0) {
+        throw new Error(
+            "Another DQ execution is marked RUNNING"
+        );
+    }
+
+    execute(`
+        INSERT INTO
+        ECOMMERCE_DB.DATA_QUALITY.DQ_RUN_AUDIT
+        (
+            DQ_RUN_ID,
+            RUN_STATUS,
+            STARTED_AT
+        )
+        VALUES (?, ''RUNNING'', SYSDATE())
+    `,[runId]);
+
+    auditCreated = true;
+
+    execute("BEGIN TRANSACTION");
+    transactionStarted = true;
+
+    var rules = execute(`
+        SELECT
+            CHECK_NAME,
+            CHECK_CATEGORY,
+            SEVERITY,
+            CHECK_SQL,
+            EXPECTED_VALUE::VARCHAR
+        FROM ECOMMERCE_DB.DATA_QUALITY.DQ_RULES
+        WHERE IS_ACTIVE = TRUE
+        ORDER BY RULE_ID
+    `);
+
+    while (rules.next()) {
+
+        var checkName = rules.getColumnValue(1);
+        var category = rules.getColumnValue(2);
+        var severity = rules.getColumnValue(3);
+        var checkSQL = rules.getColumnValue(4);
+        var expected = rules.getColumnValue(5);
+
+        activeRule = checkName;
+
+        if (severity !== "CRITICAL" &&
+            severity !== "WARNING") {
+            throw new Error(
+                "Invalid severity: " + severity
+            );
+        }
+
+        if (!/^\\s*SELECT\\b/i.test(checkSQL)) {
+            throw new Error(
+                "Only SELECT rules are permitted"
+            );
+        }
+
+        var actual = scalar(
+            "SELECT TO_VARCHAR(Q.ACTUAL_VALUE) " +
+            "FROM (" + checkSQL + ") " +
+            "Q(ACTUAL_VALUE)"
+        );
+
+        var comparison = scalar(`
+            SELECT IFF(
+                TO_DECIMAL(?,38,6)
+                IS NOT DISTINCT FROM
+                TO_DECIMAL(?,38,6),
+                1,0
+            )
+        `,[actual,expected]);
+
+        var passed =
+            actual !== null &&
+            expected !== null &&
+            Number(comparison) === 1;
+
+        var checkStatus =
+            passed ? "PASS" : "FAIL";
+
+        totalChecks++;
+
+        if (passed) {
+
+            passedChecks++;
+
+        } else {
+
+            failedChecks++;
+
+            if (severity === "CRITICAL") {
+                criticalFailures++;
+            }
+
+            if (severity === "WARNING") {
+                warningFailures++;
+            }
+        }
+
+        execute(`
+            INSERT INTO
+            ECOMMERCE_DB.DATA_QUALITY.DQ_CHECK_RESULTS
+            (
+                DQ_RUN_ID,
+                CHECK_NAME,
+                CHECK_CATEGORY,
+                SEVERITY,
+                ACTUAL_VALUE,
+                EXPECTED_VALUE,
+                CHECK_STATUS,
+                CHECKED_AT
+            )
+            SELECT
+                ?,?,?,?,
+                TO_DECIMAL(?,38,6),
+                TO_DECIMAL(?,38,6),
+                ?,
+                SYSDATE()
+        `,[
+            runId,
+            checkName,
+            category,
+            severity,
+            actual,
+            expected,
+            checkStatus
+        ]);
+    }
+
+    if (totalChecks === 0) {
+        throw new Error("No active DQ rules");
+    }
+
+    var status = "SUCCESS";
+
+    if (criticalFailures > 0) {
+
+        status = "FAILED";
+
+    } else if (warningFailures > 0) {
+
+        status = "SUCCESS_WITH_WARNINGS";
+    }
+
+    execute(`
+        UPDATE ECOMMERCE_DB.DATA_QUALITY.DQ_RUN_AUDIT
+
+        SET
+            RUN_STATUS = ?,
+            TOTAL_CHECKS = ?,
+            PASSED_CHECKS = ?,
+            FAILED_CHECKS = ?,
+            CRITICAL_FAILURES = ?,
+            WARNING_FAILURES = ?,
+            COMPLETED_AT = SYSDATE()
+
+        WHERE DQ_RUN_ID = ?
+    `,[
+        status,
+        totalChecks,
+        passedChecks,
+        failedChecks,
+        criticalFailures,
+        warningFailures,
+        runId
+    ]);
+
+    execute("COMMIT");
+    transactionStarted = false;
+
+    return {
+        run_id: runId,
+        status: status,
+        total_checks: totalChecks,
+        passed_checks: passedChecks,
+        failed_checks: failedChecks,
+        critical_failures: criticalFailures,
+        warning_failures: warningFailures,
+        ready_for_reporting:
+            criticalFailures === 0
+    };
+
+} catch (err) {
+
+    if (transactionStarted) {
+        execute("ROLLBACK");
+    }
+
+    var message =
+        "Rule: " + activeRule +
+        " | Error: " + String(err.message || err);
+
+    if (auditCreated) {
+
+        execute(`
+            UPDATE ECOMMERCE_DB.DATA_QUALITY.DQ_RUN_AUDIT
+
+            SET
+                RUN_STATUS = ''ERROR'',
+                COMPLETED_AT = SYSDATE(),
+                ERROR_MESSAGE = ?
+
+            WHERE DQ_RUN_ID = ?
+        `,[message,runId]);
+    }
+
+    throw new Error(message);
+}
+
+';

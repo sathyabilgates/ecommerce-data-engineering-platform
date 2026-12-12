@@ -1,0 +1,100 @@
+{
+  "schema_type": "Fact Constellation",
+  "dimension_tables": [
+    "DIM_COURIER",
+    "DIM_CUSTOMER",
+    "DIM_DATE",
+    "DIM_DELIVERY_STATUS",
+    "DIM_ORDER_STATUS",
+    "DIM_PAYMENT_METHOD",
+    "DIM_PAYMENT_STATUS",
+    "DIM_PRODUCT"
+  ],
+  "fact_tables": [
+    "FACT_DELIVERY",
+    "FACT_ORDERS",
+    "FACT_PAYMENTS",
+    "FACT_SALES"
+  ],
+  "measure_table": "_MEASURES",
+  "exported_measures": 86,
+  "total_relationships": 29,
+  "business_relationships": 17,
+  "automatic_date_relationships": 12,
+  "active_relationships": 27,
+  "inactive_relationships": 2,
+  "cardinality": "Many-to-One",
+  "cross_filter": "Single direction",
+  "inactive_relationship_details": [
+    {
+      "From_Table": "FACT_DELIVERY",
+      "From_Column": "DELIVERY_DATE_KEY",
+      "To_Table": "DIM_DATE",
+      "To_Column": "DATE_KEY",
+      "From_Cardinality": "Many",
+      "To_Cardinality": "One",
+      "Cross_Filter": "OneDirection",
+      "Is_Active": "false"
+    },
+    {
+      "From_Table": "FACT_PAYMENTS",
+      "From_Column": "PAYMENT_DATE_KEY",
+      "To_Table": "DIM_DATE",
+      "To_Column": "DATE_KEY",
+      "From_Cardinality": "Many",
+      "To_Cardinality": "One",
+      "Cross_Filter": "OneDirection",
+      "Is_Active": "false"
+    }
+  ],
+  "automatic_date_columns": [
+    {
+      "table": "DIM_CUSTOMER",
+      "column": "EFFECTIVE_FROM"
+    },
+    {
+      "table": "DIM_CUSTOMER",
+      "column": "EFFECTIVE_TO"
+    },
+    {
+      "table": "DIM_CUSTOMER",
+      "column": "REGISTRATION_DATE"
+    },
+    {
+      "table": "DIM_DATE",
+      "column": "FULL_DATE"
+    },
+    {
+      "table": "DIM_PRODUCT",
+      "column": "EFFECTIVE_FROM"
+    },
+    {
+      "table": "DIM_PRODUCT",
+      "column": "EFFECTIVE_TO"
+    },
+    {
+      "table": "FACT_DELIVERY",
+      "column": "ORDER_DATE"
+    },
+    {
+      "table": "FACT_DELIVERY",
+      "column": "DELIVERY_DATE"
+    },
+    {
+      "table": "FACT_ORDERS",
+      "column": "ORDER_DATE"
+    },
+    {
+      "table": "FACT_PAYMENTS",
+      "column": "ORDER_DATE"
+    },
+    {
+      "table": "FACT_PAYMENTS",
+      "column": "PAYMENT_DATE"
+    },
+    {
+      "table": "FACT_SALES",
+      "column": "ORDER_DATE"
+    }
+  ]
+}

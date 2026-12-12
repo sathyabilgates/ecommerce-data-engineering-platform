@@ -1,0 +1,27 @@
+{
+  "name": "LS_BLOB_STAGING_SECURE",
+  "properties": {
+    "accountKey": null,
+    "accountKind": "StorageV2",
+    "additionalProperties": null,
+    "annotations": [],
+    "authenticationType": null,
+    "azureCloudType": null,
+    "connectVia": null,
+    "connectionString": null,
+    "containerUri": null,
+    "credential": null,
+    "description": "Secure CDC staging using managed identity",
+    "encryptedCredential": null,
+    "parameters": null,
+    "sasToken": null,
+    "sasUri": null,
+    "serviceEndpoint": "<CONFIGURE_SECURELY>",
+    "servicePrincipalId": null,
+    "servicePrincipalKey": null,
+    "tenant": null,
+    "type": "AzureBlobStorage",
+    "version": null
+  },
+  "type": "Microsoft.DataFactory/factories/linkedservices"
+}

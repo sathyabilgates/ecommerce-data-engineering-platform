@@ -1,0 +1,15 @@
+{
+  "name": "LS_KEYVAULT_ECOMMERCE",
+  "properties": {
+    "additionalProperties": null,
+    "annotations": [],
+    "baseUrl": "<CONFIGURE_SECURELY>",
+    "connectVia": null,
+    "credential": null,
+    "description": null,
+    "parameters": null,
+    "type": "AzureKeyVault",
+    "version": null
+  },
+  "type": "Microsoft.DataFactory/factories/linkedservices"
+}

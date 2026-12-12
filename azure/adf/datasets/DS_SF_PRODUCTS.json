@@ -1,0 +1,52 @@
+{
+  "name": "DS_SF_PRODUCTS",
+  "properties": {
+    "additionalProperties": null,
+    "annotations": [],
+    "description": null,
+    "folder": null,
+    "linkedServiceName": {
+      "parameters": null,
+      "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": null,
+    "schema": [
+      {
+        "name": "PRODUCT_ID",
+        "precision": 10,
+        "scale": 0,
+        "type": "NUMBER"
+      },
+      {
+        "name": "PRODUCT_NAME",
+        "precision": 0,
+        "scale": 0,
+        "type": "VARCHAR"
+      },
+      {
+        "name": "CATEGORY",
+        "precision": 0,
+        "scale": 0,
+        "type": "VARCHAR"
+      },
+      {
+        "name": "PRICE",
+        "precision": 12,
+        "scale": 2,
+        "type": "NUMBER"
+      },
+      {
+        "name": "STOCK_QUANTITY",
+        "precision": 10,
+        "scale": 0,
+        "type": "NUMBER"
+      }
+    ],
+    "schemaTypePropertiesSchema": "PROCESSED",
+    "structure": null,
+    "table": "PRODUCTS",
+    "type": "SnowflakeV2Table"
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

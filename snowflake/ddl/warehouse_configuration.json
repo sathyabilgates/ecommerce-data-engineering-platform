@@ -1,0 +1,22 @@
+[
+  {
+    "name": "ECOMMERCE_BI_WH",
+    "type": "STANDARD",
+    "size": "X-Small",
+    "min_cluster_count": 1,
+    "max_cluster_count": 1,
+    "auto_suspend": 60,
+    "auto_resume": "true",
+    "scaling_policy": "STANDARD"
+  },
+  {
+    "name": "ECOMMERCE_WH",
+    "type": "STANDARD",
+    "size": "X-Small",
+    "min_cluster_count": 1,
+    "max_cluster_count": 1,
+    "auto_suspend": 60,
+    "auto_resume": "true",
+    "scaling_policy": "STANDARD"
+  }
+]

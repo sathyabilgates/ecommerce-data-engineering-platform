@@ -1,0 +1,677 @@
+-- PORTFOLIO REFERENCE ONLY
+-- DO NOT EXECUTE DIRECTLY.
+-- Contains CREATE OR REPLACE definitions.
+-- Review dependencies and deployment order.
+-- Use an isolated development environment.
+
+create or replace schema ECOMMERCE_DB.ORCHESTRATION;
+
+create or replace TABLE ECOMMERCE_DB.ORCHESTRATION.CURATED_RUN_AUDIT (
+	RUN_ID VARCHAR(100) NOT NULL,
+	ADF_RUN_ID VARCHAR(100),
+	RUN_STATUS VARCHAR(50) NOT NULL,
+	CURRENT_STEP VARCHAR(100),
+	SCD_RESULT VARIANT,
+	READINESS_RESULT VARIANT,
+	FACT_RESULT VARIANT,
+	DQ_RESULT VARIANT,
+	READY_FOR_REPORTING BOOLEAN DEFAULT FALSE,
+	STARTED_AT TIMESTAMP_NTZ(9) DEFAULT CURRENT_TIMESTAMP(),
+	COMPLETED_AT TIMESTAMP_NTZ(9),
+	ERROR_MESSAGE VARCHAR(16777216),
+	primary key (RUN_ID)
+);
+create or replace TABLE ECOMMERCE_DB.ORCHESTRATION.LATE_ARRIVING_HOLD (
+	HOLD_ID VARCHAR(64) NOT NULL,
+	SOURCE_TABLE VARCHAR(100) NOT NULL,
+	RECORD_ID NUMBER(38,0) NOT NULL,
+	ORDER_ID NUMBER(38,0),
+	DEPENDENCY_NAME VARCHAR(100) NOT NULL,
+	ISSUE_TYPE VARCHAR(100) NOT NULL,
+	HOLD_STATUS VARCHAR(30) NOT NULL,
+	ATTEMPT_COUNT NUMBER(38,0) DEFAULT 1,
+	MAX_ATTEMPTS NUMBER(38,0) DEFAULT 3,
+	FIRST_DETECTED_AT TIMESTAMP_NTZ(9) DEFAULT CURRENT_TIMESTAMP(),
+	LAST_CHECKED_AT TIMESTAMP_NTZ(9),
+	RESOLVED_AT TIMESTAMP_NTZ(9),
+	FIRST_RUN_ID VARCHAR(100),
+	LAST_RUN_ID VARCHAR(100),
+	ERROR_MESSAGE VARCHAR(16777216),
+	primary key (HOLD_ID)
+);
+create or replace view ECOMMERCE_DB.ORCHESTRATION.VW_CURATED_RUN_HISTORY(
+	RUN_ID,
+	ADF_RUN_ID,
+	RUN_STATUS,
+	CURRENT_STEP,
+	READY_FOR_REPORTING,
+	SCD_EVENTS,
+	FACT_EVENTS,
+	FACT_INSERTED,
+	FACT_UPDATED,
+	FACT_DELETED,
+	DQ_TOTAL_CHECKS,
+	DQ_PASSED_CHECKS,
+	DQ_CRITICAL_FAILURES,
+	STARTED_AT,
+	COMPLETED_AT,
+	EXECUTION_SECONDS,
+	ERROR_MESSAGE
+) as
+SELECT
+    RUN_ID,
+    ADF_RUN_ID,
+    RUN_STATUS,
+    CURRENT_STEP,
+    READY_FOR_REPORTING,
+
+    SCD_RESULT:total_events::NUMBER
+        AS SCD_EVENTS,
+
+    FACT_RESULT:total_events::NUMBER
+        AS FACT_EVENTS,
+
+    FACT_RESULT:total_inserted::NUMBER
+        AS FACT_INSERTED,
+
+    FACT_RESULT:total_updated::NUMBER
+        AS FACT_UPDATED,
+
+    FACT_RESULT:total_deleted::NUMBER
+        AS FACT_DELETED,
+
+    DQ_RESULT:total_checks::NUMBER
+        AS DQ_TOTAL_CHECKS,
+
+    DQ_RESULT:passed_checks::NUMBER
+        AS DQ_PASSED_CHECKS,
+
+    DQ_RESULT:critical_failures::NUMBER
+        AS DQ_CRITICAL_FAILURES,
+
+    STARTED_AT,
+    COMPLETED_AT,
+
+    DATEDIFF(
+        SECOND,
+        STARTED_AT,
+        COMPLETED_AT
+    ) AS EXECUTION_SECONDS,
+
+    ERROR_MESSAGE
+
+FROM ORCHESTRATION.CURATED_RUN_AUDIT;
+create or replace view ECOMMERCE_DB.ORCHESTRATION.VW_OPEN_LATE_ARRIVING_HOLDS(
+	HOLD_ID,
+	SOURCE_TABLE,
+	RECORD_ID,
+	ORDER_ID,
+	DEPENDENCY_NAME,
+	ISSUE_TYPE,
+	HOLD_STATUS,
+	ATTEMPT_COUNT,
+	MAX_ATTEMPTS,
+	FIRST_DETECTED_AT,
+	LAST_CHECKED_AT,
+	HOLD_AGE_MINUTES,
+	LAST_RUN_ID
+) as
+SELECT
+    HOLD_ID,
+    SOURCE_TABLE,
+    RECORD_ID,
+    ORDER_ID,
+    DEPENDENCY_NAME,
+    ISSUE_TYPE,
+    HOLD_STATUS,
+    ATTEMPT_COUNT,
+    MAX_ATTEMPTS,
+    FIRST_DETECTED_AT,
+    LAST_CHECKED_AT,
+
+    DATEDIFF(
+        MINUTE,
+        FIRST_DETECTED_AT,
+        SYSDATE()
+    ) AS HOLD_AGE_MINUTES,
+
+    LAST_RUN_ID
+
+FROM ORCHESTRATION.LATE_ARRIVING_HOLD
+WHERE HOLD_STATUS IN ('OPEN','ESCALATED');
+CREATE OR REPLACE PROCEDURE ECOMMERCE_DB.ORCHESTRATION.SP_RUN_CURATED_PIPELINE("P_ADF_RUN_ID" VARCHAR)
+RETURNS VARIANT
+LANGUAGE JAVASCRIPT
+EXECUTE AS OWNER
+AS '
+
+function execute(sql, binds) {
+
+    return snowflake.createStatement({
+        sqlText: sql,
+        binds: binds || []
+    }).execute();
+
+}
+
+function scalar(sql, binds) {
+
+    var rs = execute(sql, binds);
+
+    if (!rs.next()) {
+        throw new Error("Expected result not returned");
+    }
+
+    return rs.getColumnValue(1);
+
+}
+
+function callProcedure(sql, binds) {
+
+    var result = scalar(sql, binds);
+
+    if (typeof result === "string") {
+        result = JSON.parse(result);
+    }
+
+    if (!result || typeof result !== "object") {
+        throw new Error("Invalid procedure result");
+    }
+
+    return result;
+
+}
+
+var runId = scalar("SELECT UUID_STRING()");
+
+var currentStep = "INITIALIZATION";
+var auditCreated = false;
+
+var scdResult = null;
+var readinessResult = null;
+var holdResult = null;
+var factResult = null;
+var dqResult = null;
+
+function setStep(step) {
+
+    currentStep = step;
+
+    execute(`
+        UPDATE
+        ECOMMERCE_DB.ORCHESTRATION.CURATED_RUN_AUDIT
+        SET CURRENT_STEP = ?
+        WHERE RUN_ID = ?
+    `,[step,runId]);
+
+}
+
+function saveResult(column, result) {
+
+    var allowed = [
+        "SCD_RESULT",
+        "READINESS_RESULT",
+        "FACT_RESULT",
+        "DQ_RESULT"
+    ];
+
+    if (allowed.indexOf(column) === -1) {
+        throw new Error("Invalid audit column");
+    }
+
+    execute(`
+        UPDATE
+        ECOMMERCE_DB.ORCHESTRATION.CURATED_RUN_AUDIT
+
+        SET ` + column + ` = PARSE_JSON(?)
+
+        WHERE RUN_ID = ?
+    `,[JSON.stringify(result),runId]);
+
+}
+
+function finish(status, ready, message) {
+
+    execute(`
+        UPDATE
+        ECOMMERCE_DB.ORCHESTRATION.CURATED_RUN_AUDIT
+
+        SET
+            RUN_STATUS = ?,
+            READY_FOR_REPORTING = IFF(? = 1, TRUE, FALSE),
+            COMPLETED_AT = SYSDATE(),
+            ERROR_MESSAGE = ?
+
+        WHERE RUN_ID = ?
+    `,[status,ready ? 1 : 0,message,runId]);
+
+    return {
+        run_id: runId,
+        adf_run_id: P_ADF_RUN_ID,
+        status: status,
+        current_step: currentStep,
+        ready_for_reporting: ready,
+        scd_result: scdResult,
+        readiness_result: readinessResult,
+        hold_result: holdResult,
+        fact_result: factResult,
+        dq_result: dqResult,
+        message: message
+    };
+
+}
+
+try {
+
+    var running = scalar(`
+        SELECT COUNT(*)
+        FROM
+        ECOMMERCE_DB.ORCHESTRATION.CURATED_RUN_AUDIT
+        WHERE RUN_STATUS = ''RUNNING''
+    `);
+
+    if (Number(running) !== 0) {
+        throw new Error(
+            "Another curated orchestration is RUNNING"
+        );
+    }
+
+    execute(`
+        INSERT INTO
+        ECOMMERCE_DB.ORCHESTRATION.CURATED_RUN_AUDIT
+        (
+            RUN_ID,
+            ADF_RUN_ID,
+            RUN_STATUS,
+            CURRENT_STEP,
+            STARTED_AT
+        )
+        VALUES (?,?,''RUNNING'',''INITIALIZATION'',SYSDATE())
+    `,[runId,P_ADF_RUN_ID]);
+
+    auditCreated = true;
+
+    // STEP 1: Operational prechecks
+
+    setStep("SOURCE_PRECHECK");
+
+    var unfinished = scalar(`
+        SELECT
+            (SELECT COUNT(*)
+             FROM ECOMMERCE_DB.CDC.PARSED_EVENTS
+             WHERE PROCESSING_STATUS
+                   IS DISTINCT FROM ''PROCESSED'')
+            +
+            (SELECT COUNT(*)
+             FROM ECOMMERCE_DB.CDC.BATCH_RECEIPTS
+             WHERE BATCH_STATUS
+                   IS DISTINCT FROM ''SUCCESS'')
+            +
+            (SELECT COUNT(*)
+             FROM ECOMMERCE_DB.CURATED.CURATED_BATCH_AUDIT
+             WHERE RUN_STATUS = ''RUNNING'')
+            +
+            (SELECT COUNT(*)
+             FROM ECOMMERCE_DB.CURATED.FACT_INCREMENTAL_AUDIT
+             WHERE RUN_STATUS = ''RUNNING'')
+            +
+            (SELECT COUNT(*)
+             FROM ECOMMERCE_DB.DATA_QUALITY.DQ_RUN_AUDIT
+             WHERE RUN_STATUS = ''RUNNING'')
+    `);
+
+    if (Number(unfinished) !== 0) {
+
+        return finish(
+            "HOLD_UNFINISHED_LOAD",
+            false,
+            "Unfinished upstream or warehouse processing"
+        );
+
+    }
+
+    // STEP 2: SCD processing
+
+    setStep("SCD_PROCESSING");
+
+    scdResult = callProcedure(
+        "CALL ECOMMERCE_DB.CURATED.SP_PROCESS_CURATED_SCD(?)",
+        ["INCREMENTAL"]
+    );
+
+    saveResult("SCD_RESULT",scdResult);
+
+    if (scdResult.status !== "SUCCESS") {
+
+        return finish(
+            "FAILED_SCD",
+            false,
+            "SCD procedure did not return SUCCESS"
+        );
+
+    }
+
+    // STEP 3: Fact readiness
+
+    setStep("FACT_READINESS");
+
+    readinessResult = callProcedure(
+        "CALL ECOMMERCE_DB.CURATED.SP_CHECK_FACT_READINESS()"
+    );
+
+    saveResult("READINESS_RESULT",readinessResult);
+
+    // STEP 4: Persistent hold tracking
+
+    setStep("LATE_ARRIVING_HOLD_SYNC");
+
+    holdResult = callProcedure(
+        "CALL ECOMMERCE_DB.ORCHESTRATION.SP_SYNC_LATE_ARRIVING_HOLDS(?)",
+        [runId]
+    );
+
+    if (holdResult.status !== "SUCCESS") {
+
+        return finish(
+            "FAILED_HOLD_SYNC",
+            false,
+            "Hold synchronization failed"
+        );
+
+    }
+
+    if (readinessResult.ready_for_fact_processing !== true) {
+
+        return finish(
+            readinessResult.status,
+            false,
+            "Fact processing blocked by readiness check"
+        );
+
+    }
+
+    if (
+        Number(holdResult.open_holds) > 0 ||
+        Number(holdResult.escalated_holds) > 0
+    ) {
+
+        return finish(
+            "HOLD_LATE_ARRIVING_DATA",
+            false,
+            "Unresolved dependency records remain"
+        );
+
+    }
+
+    // STEP 5: Incremental fact processing
+
+    setStep("FACT_PROCESSING");
+
+    factResult = callProcedure(
+        "CALL ECOMMERCE_DB.CURATED.SP_PROCESS_INCREMENTAL_FACTS()"
+    );
+
+    saveResult("FACT_RESULT",factResult);
+
+    if (factResult.status !== "SUCCESS") {
+
+        return finish(
+            "FAILED_FACT",
+            false,
+            "Fact processing did not return SUCCESS"
+        );
+
+    }
+
+    // STEP 6: Data quality
+
+    setStep("DATA_QUALITY");
+
+    dqResult = callProcedure(
+        "CALL ECOMMERCE_DB.DATA_QUALITY.SP_RUN_DATA_QUALITY()"
+    );
+
+    saveResult("DQ_RESULT",dqResult);
+
+    if (
+        dqResult.ready_for_reporting !== true ||
+        Number(dqResult.critical_failures) !== 0
+    ) {
+
+        return finish(
+            "FAILED_DQ",
+            false,
+            "Critical data quality checks failed"
+        );
+
+    }
+
+    if (
+        dqResult.status !== "SUCCESS" &&
+        dqResult.status !== "SUCCESS_WITH_WARNINGS"
+    ) {
+
+        return finish(
+            "FAILED_DQ",
+            false,
+            "Unexpected data quality status"
+        );
+
+    }
+
+    // STEP 7: Final result
+
+    setStep("COMPLETED");
+
+    var finalStatus =
+        dqResult.status === "SUCCESS_WITH_WARNINGS"
+        ? "SUCCESS_WITH_WARNINGS"
+        : "SUCCESS";
+
+    return finish(
+        finalStatus,
+        true,
+        null
+    );
+
+} catch (err) {
+
+    var message =
+        "Step: " + currentStep +
+        " | Error: " +
+        String(err.message || err);
+
+    if (auditCreated) {
+
+        execute(`
+            UPDATE
+            ECOMMERCE_DB.ORCHESTRATION.CURATED_RUN_AUDIT
+
+            SET
+                RUN_STATUS = ''ERROR'',
+                READY_FOR_REPORTING = FALSE,
+                COMPLETED_AT = SYSDATE(),
+                ERROR_MESSAGE = ?
+
+            WHERE RUN_ID = ?
+        `,[message,runId]);
+
+    }
+
+    throw new Error(message);
+
+}
+
+';
+CREATE OR REPLACE PROCEDURE ECOMMERCE_DB.ORCHESTRATION.SP_SYNC_LATE_ARRIVING_HOLDS("P_RUN_ID" VARCHAR)
+RETURNS VARIANT
+LANGUAGE SQL
+EXECUTE AS OWNER
+AS '
+DECLARE
+    V_OPEN NUMBER;
+    V_ESCALATED NUMBER;
+    V_RESOLVED NUMBER;
+
+BEGIN
+
+    BEGIN TRANSACTION;
+
+    MERGE INTO
+    ECOMMERCE_DB.ORCHESTRATION.LATE_ARRIVING_HOLD T
+
+    USING
+    (
+        SELECT DISTINCT
+            SHA2(
+                SOURCE_TABLE || ''|'' ||
+                TO_VARCHAR(RECORD_ID) || ''|'' ||
+                DEPENDENCY_NAME || ''|'' ||
+                ISSUE_TYPE,
+                256
+            ) AS HOLD_ID,
+
+            SOURCE_TABLE,
+            RECORD_ID,
+            ORDER_ID,
+            DEPENDENCY_NAME,
+            ISSUE_TYPE
+
+        FROM
+        ECOMMERCE_DB.CURATED.VW_FACT_LATE_ARRIVING_ISSUES
+
+        WHERE ISSUE_TYPE <> ''LOOKUP_KEY_NOT_RESOLVED''
+    ) S
+
+    ON T.HOLD_ID = S.HOLD_ID
+
+    WHEN MATCHED THEN UPDATE SET
+
+        T.ORDER_ID = S.ORDER_ID,
+
+        T.ATTEMPT_COUNT =
+            CASE
+                WHEN T.HOLD_STATUS = ''RESOLVED''
+                    THEN 1
+                WHEN T.LAST_RUN_ID = :P_RUN_ID
+                    THEN T.ATTEMPT_COUNT
+                ELSE T.ATTEMPT_COUNT + 1
+            END,
+
+        T.HOLD_STATUS =
+            CASE
+                WHEN T.HOLD_STATUS = ''RESOLVED''
+                    THEN ''OPEN''
+                WHEN T.ATTEMPT_COUNT +
+                     IFF(T.LAST_RUN_ID = :P_RUN_ID,0,1)
+                     >= T.MAX_ATTEMPTS
+                    THEN ''ESCALATED''
+                ELSE ''OPEN''
+            END,
+
+        T.FIRST_DETECTED_AT =
+            IFF(
+                T.HOLD_STATUS = ''RESOLVED'',
+                SYSDATE(),
+                T.FIRST_DETECTED_AT
+            ),
+
+        T.FIRST_RUN_ID =
+            IFF(
+                T.HOLD_STATUS = ''RESOLVED'',
+                :P_RUN_ID,
+                T.FIRST_RUN_ID
+            ),
+
+        T.LAST_CHECKED_AT = SYSDATE(),
+        T.LAST_RUN_ID = :P_RUN_ID,
+        T.RESOLVED_AT = NULL
+
+    WHEN NOT MATCHED THEN INSERT
+    (
+        HOLD_ID,
+        SOURCE_TABLE,
+        RECORD_ID,
+        ORDER_ID,
+        DEPENDENCY_NAME,
+        ISSUE_TYPE,
+        HOLD_STATUS,
+        ATTEMPT_COUNT,
+        MAX_ATTEMPTS,
+        FIRST_DETECTED_AT,
+        LAST_CHECKED_AT,
+        FIRST_RUN_ID,
+        LAST_RUN_ID
+    )
+    VALUES
+    (
+        S.HOLD_ID,
+        S.SOURCE_TABLE,
+        S.RECORD_ID,
+        S.ORDER_ID,
+        S.DEPENDENCY_NAME,
+        S.ISSUE_TYPE,
+        ''OPEN'',
+        1,
+        3,
+        SYSDATE(),
+        SYSDATE(),
+        :P_RUN_ID,
+        :P_RUN_ID
+    );
+
+    UPDATE
+    ECOMMERCE_DB.ORCHESTRATION.LATE_ARRIVING_HOLD T
+
+    SET
+        HOLD_STATUS = ''RESOLVED'',
+        RESOLVED_AT = SYSDATE(),
+        LAST_CHECKED_AT = SYSDATE(),
+        LAST_RUN_ID = :P_RUN_ID
+
+    WHERE T.HOLD_STATUS IN (''OPEN'',''ESCALATED'')
+
+    AND NOT EXISTS
+    (
+        SELECT 1
+
+        FROM
+        ECOMMERCE_DB.CURATED.VW_FACT_LATE_ARRIVING_ISSUES V
+
+        WHERE V.SOURCE_TABLE = T.SOURCE_TABLE
+          AND V.RECORD_ID = T.RECORD_ID
+          AND V.DEPENDENCY_NAME = T.DEPENDENCY_NAME
+          AND V.ISSUE_TYPE = T.ISSUE_TYPE
+    );
+
+    SELECT COUNT(*)
+    INTO :V_OPEN
+    FROM ORCHESTRATION.LATE_ARRIVING_HOLD
+    WHERE HOLD_STATUS = ''OPEN'';
+
+    SELECT COUNT(*)
+    INTO :V_ESCALATED
+    FROM ORCHESTRATION.LATE_ARRIVING_HOLD
+    WHERE HOLD_STATUS = ''ESCALATED'';
+
+    SELECT COUNT(*)
+    INTO :V_RESOLVED
+    FROM ORCHESTRATION.LATE_ARRIVING_HOLD
+    WHERE HOLD_STATUS = ''RESOLVED'';
+
+    COMMIT;
+
+    RETURN OBJECT_CONSTRUCT(
+        ''status'',''SUCCESS'',
+        ''open_holds'',V_OPEN,
+        ''escalated_holds'',V_ESCALATED,
+        ''resolved_holds'',V_RESOLVED
+    );
+
+EXCEPTION
+    WHEN OTHER THEN
+        ROLLBACK;
+        RAISE;
+
+END;
+';

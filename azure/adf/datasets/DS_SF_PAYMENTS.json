@@ -1,0 +1,52 @@
+{
+  "name": "DS_SF_PAYMENTS",
+  "properties": {
+    "additionalProperties": null,
+    "annotations": [],
+    "description": null,
+    "folder": null,
+    "linkedServiceName": {
+      "parameters": null,
+      "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": null,
+    "schema": [
+      {
+        "name": "ORDER_ID",
+        "precision": 10,
+        "scale": 0,
+        "type": "NUMBER"
+      },
+      {
+        "name": "PAYMENT_DATE",
+        "precision": 0,
+        "scale": 0,
+        "type": "DATE"
+      },
+      {
+        "name": "PAYMENT_METHOD",
+        "precision": 0,
+        "scale": 0,
+        "type": "VARCHAR"
+      },
+      {
+        "name": "PAYMENT_STATUS",
+        "precision": 0,
+        "scale": 0,
+        "type": "VARCHAR"
+      },
+      {
+        "name": "AMOUNT",
+        "precision": 12,
+        "scale": 2,
+        "type": "NUMBER"
+      }
+    ],
+    "schemaTypePropertiesSchema": "PROCESSED",
+    "structure": null,
+    "table": "PAYMENTS",
+    "type": "SnowflakeV2Table"
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

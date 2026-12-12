@@ -1,0 +1,107 @@
+[
+  {
+    "privilege": "USAGE",
+    "granted_on": "DATABASE",
+    "name": "ECOMMERCE_DB",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "SCHEMA",
+    "name": "ECOMMERCE_DB.REPORTING",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.REPORTING.DIM_COURIER",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.REPORTING.DIM_CUSTOMER",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.REPORTING.DIM_DATE",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.REPORTING.DIM_DELIVERY_STATUS",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.REPORTING.DIM_ORDER_STATUS",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.REPORTING.DIM_PAYMENT_METHOD",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.REPORTING.DIM_PAYMENT_STATUS",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.REPORTING.DIM_PRODUCT",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.REPORTING.FACT_DELIVERY",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.REPORTING.FACT_ORDERS",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.REPORTING.FACT_PAYMENTS",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.REPORTING.FACT_SALES",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "WAREHOUSE",
+    "name": "ECOMMERCE_BI_WH",
+    "grantee_name": "ECOMMERCE_BI_ROLE",
+    "grant_option": "false"
+  }
+]

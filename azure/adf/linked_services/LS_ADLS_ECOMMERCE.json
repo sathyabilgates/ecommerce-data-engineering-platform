@@ -1,0 +1,25 @@
+{
+  "name": "LS_ADLS_ECOMMERCE",
+  "properties": {
+    "accountKey": null,
+    "additionalProperties": null,
+    "annotations": [],
+    "azureCloudType": null,
+    "connectVia": null,
+    "credential": null,
+    "description": null,
+    "encryptedCredential": null,
+    "parameters": null,
+    "sasToken": null,
+    "sasUri": null,
+    "servicePrincipalCredential": null,
+    "servicePrincipalCredentialType": null,
+    "servicePrincipalId": null,
+    "servicePrincipalKey": null,
+    "tenant": null,
+    "type": "AzureBlobFS",
+    "url": "<CONFIGURE_ENVIRONMENT>",
+    "version": null
+  },
+  "type": "Microsoft.DataFactory/factories/linkedservices"
+}

@@ -1,0 +1,21 @@
+{
+  "semantic_model": "Ecommerce_Analytics_Platform",
+  "data_source": "Snowflake",
+  "database": "ECOMMERCE_DB",
+  "schema": "REPORTING",
+  "warehouse": "ECOMMERCE_BI_WH",
+  "role": "ECOMMERCE_BI_ROLE",
+  "refresh_enabled": true,
+  "refresh_frequency": "Daily",
+  "refresh_time_reported": "07:00",
+  "upstream_schedule": "06:00",
+  "timezone": "Asia/Kolkata",
+  "last_verified_manual_refresh": {
+    "date": "2026-12-12",
+    "time": "09:18:17",
+    "status": "Succeeded"
+  },
+  "schedule_dependency": "Independent schedules",
+  "limitation": "Upstream execution depends on Windows and WSL availability. A delayed pipeline may cause the scheduled BI refresh to read older data.",
+  "future_improvement": "Trigger BI refresh after successful upstream pipeline completion."
+}

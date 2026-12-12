@@ -1,0 +1,627 @@
+{
+  "activities": [
+    {
+      "additionalProperties": null,
+      "dataIntegrationUnits": null,
+      "dependsOn": [
+        {
+          "activity": "CHECK_TEST_FAILURE",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "enableSkipIncompatibleRow": null,
+      "enableStaging": true,
+      "inputs": [
+        {
+          "parameters": {
+            "p_file_name": {
+              "type": "Expression",
+              "value": "@pipeline().parameters.p_data_file_name"
+            },
+            "p_folder_path": {
+              "type": "Expression",
+              "value": "@pipeline().parameters.p_folder_path"
+            }
+          },
+          "referenceName": "DS_CDC_JSONL_TEXT",
+          "type": "DatasetReference"
+        }
+      ],
+      "linkedServiceName": null,
+      "logSettings": null,
+      "logStorageSettings": null,
+      "name": "COPY_CDC_RAW_EVENTS",
+      "onInactiveMarkAs": null,
+      "outputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_SF_CDC_TEXT_LANDING",
+          "type": "DatasetReference"
+        }
+      ],
+      "parallelCopies": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "preserve": null,
+      "preserveRules": null,
+      "redirectIncompatibleRowSettings": null,
+      "sink": {
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "importSettings": {
+          "additionalCopyOptions": null,
+          "additionalFormatOptions": null,
+          "additionalProperties": null,
+          "storageIntegration": "ECOMMERCE_AZURE_STAGE_INT",
+          "type": "SnowflakeImportCopyCommand"
+        },
+        "maxConcurrentConnections": null,
+        "preCopyScript": "TRUNCATE TABLE ECOMMERCE_DB.CDC.TEXT_LANDING;",
+        "sinkRetryCount": null,
+        "sinkRetryWait": null,
+        "type": "SnowflakeV2Sink",
+        "writeBatchSize": null,
+        "writeBatchTimeout": null
+      },
+      "skipErrorFile": null,
+      "source": {
+        "additionalColumns": null,
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "formatSettings": {
+          "additionalProperties": null,
+          "compressionProperties": null,
+          "skipLineCount": null,
+          "type": "DelimitedTextReadSettings"
+        },
+        "maxConcurrentConnections": null,
+        "sourceRetryCount": null,
+        "sourceRetryWait": null,
+        "storeSettings": {
+          "additionalProperties": null,
+          "deleteFilesAfterCompletion": null,
+          "disableMetricsCollection": null,
+          "enablePartitionDiscovery": false,
+          "fileListPath": null,
+          "maxConcurrentConnections": null,
+          "modifiedDatetimeEnd": null,
+          "modifiedDatetimeStart": null,
+          "partitionRootPath": null,
+          "recursive": false,
+          "type": "AzureBlobFSReadSettings",
+          "wildcardFileName": null,
+          "wildcardFolderPath": null
+        },
+        "type": "DelimitedTextSource"
+      },
+      "stagingSettings": {
+        "additionalProperties": null,
+        "enableCompression": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_BLOB_STAGING_SECURE",
+          "type": "LinkedServiceReference"
+        },
+        "path": "stage"
+      },
+      "state": null,
+      "translator": {
+        "mappings": [
+          {
+            "sink": {
+              "name": "RAW_TEXT",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "ordinal": 1,
+              "type": "String"
+            }
+          }
+        ],
+        "type": "TabularTranslator",
+        "typeConversion": true,
+        "typeConversionSettings": {
+          "allowDataTruncation": true,
+          "treatBooleanAsNumber": false
+        }
+      },
+      "type": "Copy",
+      "userProperties": [],
+      "validateDataConsistency": null
+    },
+    {
+      "additionalProperties": null,
+      "dataIntegrationUnits": null,
+      "dependsOn": [
+        {
+          "activity": "CHECK_TEST_FAILURE",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "enableSkipIncompatibleRow": null,
+      "enableStaging": true,
+      "inputs": [
+        {
+          "parameters": {
+            "p_file_name": {
+              "type": "Expression",
+              "value": "@pipeline().parameters.p_manifest_file_name"
+            },
+            "p_folder_path": {
+              "type": "Expression",
+              "value": "@pipeline().parameters.p_folder_path"
+            }
+          },
+          "referenceName": "DS_CDC_MANIFEST_JSON1",
+          "type": "DatasetReference"
+        }
+      ],
+      "linkedServiceName": null,
+      "logSettings": null,
+      "logStorageSettings": null,
+      "name": "COPY_CDC_MANIFEST",
+      "onInactiveMarkAs": null,
+      "outputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_SF_CDC_MANIFEST_STRUCTURED",
+          "type": "DatasetReference"
+        }
+      ],
+      "parallelCopies": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "preserve": null,
+      "preserveRules": null,
+      "redirectIncompatibleRowSettings": null,
+      "sink": {
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "importSettings": {
+          "additionalCopyOptions": null,
+          "additionalFormatOptions": null,
+          "additionalProperties": null,
+          "storageIntegration": "ECOMMERCE_AZURE_STAGE_INT",
+          "type": "SnowflakeImportCopyCommand"
+        },
+        "maxConcurrentConnections": null,
+        "preCopyScript": "TRUNCATE TABLE ECOMMERCE_DB.CDC.MANIFEST_STRUCTURED_LANDING;",
+        "sinkRetryCount": null,
+        "sinkRetryWait": null,
+        "type": "SnowflakeV2Sink",
+        "writeBatchSize": null,
+        "writeBatchTimeout": null
+      },
+      "skipErrorFile": null,
+      "source": {
+        "additionalColumns": null,
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "formatSettings": {
+          "additionalProperties": null,
+          "compressionProperties": null,
+          "type": "JsonReadSettings"
+        },
+        "maxConcurrentConnections": null,
+        "sourceRetryCount": null,
+        "sourceRetryWait": null,
+        "storeSettings": {
+          "additionalProperties": null,
+          "deleteFilesAfterCompletion": null,
+          "disableMetricsCollection": null,
+          "enablePartitionDiscovery": false,
+          "fileListPath": null,
+          "maxConcurrentConnections": null,
+          "modifiedDatetimeEnd": null,
+          "modifiedDatetimeStart": null,
+          "partitionRootPath": null,
+          "recursive": false,
+          "type": "AzureBlobFSReadSettings",
+          "wildcardFileName": null,
+          "wildcardFolderPath": null
+        },
+        "type": "JsonSource"
+      },
+      "stagingSettings": {
+        "additionalProperties": null,
+        "enableCompression": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_BLOB_STAGING_SECURE",
+          "type": "LinkedServiceReference"
+        },
+        "path": "stage"
+      },
+      "state": null,
+      "translator": {
+        "mappings": [
+          {
+            "sink": {
+              "name": "SCHEMA_VERSION",
+              "type": "Decimal"
+            },
+            "source": {
+              "path": "$['schema_version']"
+            }
+          },
+          {
+            "sink": {
+              "name": "BATCH_ID",
+              "type": "String"
+            },
+            "source": {
+              "path": "$['batch_id']"
+            }
+          },
+          {
+            "sink": {
+              "name": "FILE_NAME",
+              "type": "String"
+            },
+            "source": {
+              "path": "$['file_name']"
+            }
+          },
+          {
+            "sink": {
+              "name": "FILE_FORMAT",
+              "type": "String"
+            },
+            "source": {
+              "path": "$['file_format']"
+            }
+          },
+          {
+            "sink": {
+              "name": "TOTAL_EVENTS",
+              "type": "Decimal"
+            },
+            "source": {
+              "path": "$['total_events']"
+            }
+          },
+          {
+            "sink": {
+              "name": "INSERT_EVENTS",
+              "type": "Decimal"
+            },
+            "source": {
+              "path": "$['insert_events']"
+            }
+          },
+          {
+            "sink": {
+              "name": "UPDATE_EVENTS",
+              "type": "Decimal"
+            },
+            "source": {
+              "path": "$['update_events']"
+            }
+          },
+          {
+            "sink": {
+              "name": "DELETE_EVENTS",
+              "type": "Decimal"
+            },
+            "source": {
+              "path": "$['delete_events']"
+            }
+          },
+          {
+            "sink": {
+              "name": "MIN_EVENT_ID",
+              "type": "Decimal"
+            },
+            "source": {
+              "path": "$['min_event_id']"
+            }
+          },
+          {
+            "sink": {
+              "name": "MAX_EVENT_ID",
+              "type": "Decimal"
+            },
+            "source": {
+              "path": "$['max_event_id']"
+            }
+          },
+          {
+            "sink": {
+              "name": "FILE_SIZE_BYTES",
+              "type": "Decimal"
+            },
+            "source": {
+              "path": "$['file_size_bytes']"
+            }
+          },
+          {
+            "sink": {
+              "name": "SHA256",
+              "type": "String"
+            },
+            "source": {
+              "path": "$['sha256']"
+            }
+          }
+        ],
+        "type": "TabularTranslator"
+      },
+      "type": "Copy",
+      "userProperties": [],
+      "validateDataConsistency": null
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "COPY_CDC_RAW_EVENTS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        },
+        {
+          "activity": "COPY_CDC_MANIFEST",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE_SECURE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "INGEST_CDC_MANIFEST",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.00:10:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": {
+            "type": "Expression",
+            "value": "@concat('CALL ECOMMERCE_DB.CDC.SP_INGEST_CDC_MANIFEST(''',replace(pipeline().parameters.p_batch_id,'''',''''''),''',''',replace(pipeline().parameters.p_expected_sha256,'''',''''''),''');')"
+          },
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "INGEST_CDC_MANIFEST",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE_SECURE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "INGEST_CDC_EVENTS",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.00:10:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": {
+            "type": "Expression",
+            "value": "@concat('CALL ECOMMERCE_DB.CDC.SP_INGEST_CDC_EVENTS(''',replace(pipeline().parameters.p_batch_id,'''',''''''),''',''',replace(concat(pipeline().parameters.p_folder_path,'/',pipeline().parameters.p_data_file_name),'''',''''''),''',''',pipeline().RunId,''');')"
+          },
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "INGEST_CDC_EVENTS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE_SECURE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "PROCESS_CDC_BATCH",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.00:10:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": {
+            "type": "Expression",
+            "value": "@concat('CALL ECOMMERCE_DB.CDC.SP_PROCESS_CDC_BATCH(''',replace(pipeline().parameters.p_batch_id,'''',''''''),''');')"
+          },
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "PROCESS_CDC_BATCH",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE_SECURE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "VERIFY_BATCH_RECEIPT",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.00:10:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": {
+            "type": "Expression",
+            "value": "@concat('CALL ECOMMERCE_DB.CDC.SP_VERIFY_BATCH_RECEIPT(''',replace(pipeline().parameters.p_batch_id,'''',''''''),''',''',replace(pipeline().parameters.p_expected_sha256,'''',''''''),''');')"
+          },
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [],
+      "description": "Controlled failure for CDC retry testing",
+      "expression": {
+        "type": "Expression",
+        "value": "@pipeline().parameters.p_test_force_failure"
+      },
+      "ifFalseActivities": null,
+      "ifTrueActivities": [
+        {
+          "additionalProperties": null,
+          "dependsOn": [],
+          "description": null,
+          "errorCode": "CDC_TEST_RETRY_001",
+          "message": "Controlled failure before CDC data processing",
+          "name": "FORCE_TEST_FAILURE",
+          "onInactiveMarkAs": null,
+          "state": null,
+          "type": "Fail",
+          "userProperties": []
+        }
+      ],
+      "name": "CHECK_TEST_FAILURE",
+      "onInactiveMarkAs": null,
+      "state": null,
+      "type": "IfCondition",
+      "userProperties": []
+    }
+  ],
+  "additionalProperties": null,
+  "annotations": [],
+  "concurrency": 1,
+  "description": null,
+  "folder": null,
+  "name": "PL_ECOMMERCE_CDC_INCREMENTAL",
+  "parameters": {
+    "p_batch_id": {
+      "defaultValue": null,
+      "type": "string"
+    },
+    "p_data_file_name": {
+      "defaultValue": null,
+      "type": "string"
+    },
+    "p_expected_sha256": {
+      "defaultValue": null,
+      "type": "string"
+    },
+    "p_folder_path": {
+      "defaultValue": null,
+      "type": "string"
+    },
+    "p_manifest_file_name": {
+      "defaultValue": null,
+      "type": "string"
+    },
+    "p_test_force_failure": {
+      "defaultValue": false,
+      "type": "bool"
+    }
+  },
+  "policy": {
+    "elapsedTimeMetric": {
+      "duration": null
+    }
+  },
+  "runDimensions": null,
+  "type": "Microsoft.DataFactory/factories/pipelines",
+  "variables": null
+}

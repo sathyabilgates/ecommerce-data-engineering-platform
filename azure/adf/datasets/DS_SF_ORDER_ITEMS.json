@@ -1,0 +1,52 @@
+{
+  "name": "DS_SF_ORDER_ITEMS",
+  "properties": {
+    "additionalProperties": null,
+    "annotations": [],
+    "description": null,
+    "folder": null,
+    "linkedServiceName": {
+      "parameters": null,
+      "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": null,
+    "schema": [
+      {
+        "name": "ORDER_ID",
+        "precision": 10,
+        "scale": 0,
+        "type": "NUMBER"
+      },
+      {
+        "name": "PRODUCT_ID",
+        "precision": 10,
+        "scale": 0,
+        "type": "NUMBER"
+      },
+      {
+        "name": "QUANTITY",
+        "precision": 10,
+        "scale": 0,
+        "type": "NUMBER"
+      },
+      {
+        "name": "UNIT_PRICE",
+        "precision": 12,
+        "scale": 2,
+        "type": "NUMBER"
+      },
+      {
+        "name": "SUBTOTAL",
+        "precision": 14,
+        "scale": 2,
+        "type": "NUMBER"
+      }
+    ],
+    "schemaTypePropertiesSchema": "PROCESSED",
+    "structure": null,
+    "table": "ORDER_ITEMS",
+    "type": "SnowflakeV2Table"
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

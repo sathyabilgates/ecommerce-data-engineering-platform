@@ -1,0 +1,70 @@
+{
+  "name": "DS_SF_CUSTOMERS",
+  "properties": {
+    "additionalProperties": null,
+    "annotations": [],
+    "description": null,
+    "folder": null,
+    "linkedServiceName": {
+      "parameters": null,
+      "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": null,
+    "schema": [
+      {
+        "name": "CUSTOMER_ID",
+        "precision": 10,
+        "scale": 0,
+        "type": "NUMBER"
+      },
+      {
+        "name": "FIRST_NAME",
+        "precision": 0,
+        "scale": 0,
+        "type": "VARCHAR"
+      },
+      {
+        "name": "LAST_NAME",
+        "precision": 0,
+        "scale": 0,
+        "type": "VARCHAR"
+      },
+      {
+        "name": "EMAIL",
+        "precision": 0,
+        "scale": 0,
+        "type": "VARCHAR"
+      },
+      {
+        "name": "PHONE",
+        "precision": 0,
+        "scale": 0,
+        "type": "VARCHAR"
+      },
+      {
+        "name": "CITY",
+        "precision": 0,
+        "scale": 0,
+        "type": "VARCHAR"
+      },
+      {
+        "name": "STATE",
+        "precision": 0,
+        "scale": 0,
+        "type": "VARCHAR"
+      },
+      {
+        "name": "REGISTRATION_DATE",
+        "precision": 0,
+        "scale": 0,
+        "type": "DATE"
+      }
+    ],
+    "schemaTypePropertiesSchema": "PROCESSED",
+    "structure": null,
+    "table": "CUSTOMERS",
+    "type": "SnowflakeV2Table"
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

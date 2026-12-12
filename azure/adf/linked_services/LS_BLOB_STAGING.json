@@ -1,0 +1,27 @@
+{
+  "name": "LS_BLOB_STAGING",
+  "properties": {
+    "accountKey": null,
+    "accountKind": null,
+    "additionalProperties": null,
+    "annotations": [],
+    "authenticationType": null,
+    "azureCloudType": null,
+    "connectVia": null,
+    "connectionString": null,
+    "containerUri": null,
+    "credential": null,
+    "description": null,
+    "encryptedCredential": "<CONFIGURE_SECURELY>",
+    "parameters": null,
+    "sasToken": null,
+    "sasUri": "<CONFIGURE_SECURELY>",
+    "serviceEndpoint": null,
+    "servicePrincipalId": null,
+    "servicePrincipalKey": null,
+    "tenant": null,
+    "type": "AzureBlobStorage",
+    "version": null
+  },
+  "type": "Microsoft.DataFactory/factories/linkedservices"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "DS_STG_ORDER_ITEM",
+  "properties": {
+    "additionalProperties": null,
+    "annotations": [],
+    "description": null,
+    "folder": null,
+    "linkedServiceName": {
+      "parameters": null,
+      "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": null,
+    "schema": [],
+    "schemaTypePropertiesSchema": "STAGING",
+    "structure": null,
+    "table": "ORDER_ITEMS",
+    "type": "SnowflakeV2Table"
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

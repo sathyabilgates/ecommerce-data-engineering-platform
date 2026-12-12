@@ -1,0 +1,84 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+credentials.json
+secrets.json
+secrets/
+.azure/
+.snowflake/
+
+# Private keys and certificates
+*.pem
+*.p8
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+
+# Python environments
+venv/
+venv_stable/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Runtime data
+output/
+batches/
+manifests/
+failed/
+key_mapping/
+upgraded/
+reports/
+logs/
+*.log
+*.lock
+*.tsv
+*.csv
+*.parquet
+*.xlsx
+*.db
+*.sqlite
+*.sqlite3
+
+# Approved synthetic sample data
+!sample_data/*.csv
+
+# Runtime state
+.orchestrator.lock
+.daily_cdc.lock
+.curated_submission.json
+
+# Backup files
+backups/
+*.bak
+*.backup
+*.old
+*.dump
+*.zip
+*.tar
+*.gz
+
+# Power BI files - review separately
+*.pbix
+*.pbit
+*.pbip
+*.abf
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Power BI DAX measure metadata
+!powerbi/dax/measures.csv

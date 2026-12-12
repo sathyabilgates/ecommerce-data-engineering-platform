@@ -1,0 +1,12 @@
+-- REFERENCE TEMPLATE ONLY
+-- Replace placeholders before isolated deployment.
+-- Requires authorized Snowflake and Azure setup.
+
+CREATE STORAGE INTEGRATION ECOMMERCE_AZURE_STAGE_INT
+    TYPE = EXTERNAL_STAGE
+    STORAGE_PROVIDER = 'AZURE'
+    ENABLED = TRUE
+    AZURE_TENANT_ID = '<AZURE_TENANT_ID>'
+    STORAGE_ALLOWED_LOCATIONS = (
+        'azure://<AZURE_STORAGE_ACCOUNT>.blob.core.windows.net/stage/'
+    );

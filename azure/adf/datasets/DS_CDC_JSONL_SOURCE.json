@@ -1,0 +1,28 @@
+{
+  "name": "DS_CDC_JSONL_SOURCE",
+  "properties": {
+    "additionalProperties": null,
+    "annotations": [],
+    "compression": null,
+    "description": null,
+    "encodingName": null,
+    "folder": null,
+    "linkedServiceName": {
+      "parameters": null,
+      "referenceName": "LS_ADLS_ECOMMERCE",
+      "type": "LinkedServiceReference"
+    },
+    "location": {
+      "additionalProperties": null,
+      "fileName": "BATCH_d44bb27b-f0b3-11f1-abd8-00155da4702d.jsonl",
+      "fileSystem": "incremental",
+      "folderPath": "cdc/BATCH_d44bb27b-f0b3-11f1-abd8-00155da4702d",
+      "type": "AzureBlobFSLocation"
+    },
+    "parameters": null,
+    "schema": {},
+    "structure": null,
+    "type": "Json"
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

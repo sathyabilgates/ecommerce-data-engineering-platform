@@ -1,0 +1,51 @@
+[
+  {
+    "privilege": "USAGE",
+    "granted_on": "DATABASE",
+    "name": "ECOMMERCE_DB",
+    "grantee_name": "ECOMMERCE_PYTHON_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_VERIFY_BATCH_RECEIPT(VARCHAR, VARCHAR)",
+    "grantee_name": "ECOMMERCE_PYTHON_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "SCHEMA",
+    "name": "ECOMMERCE_DB.CDC",
+    "grantee_name": "ECOMMERCE_PYTHON_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.BATCH_MANIFEST",
+    "grantee_name": "ECOMMERCE_PYTHON_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.BATCH_RECEIPTS",
+    "grantee_name": "ECOMMERCE_PYTHON_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.PARSED_EVENTS",
+    "grantee_name": "ECOMMERCE_PYTHON_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "WAREHOUSE",
+    "name": "ECOMMERCE_WH",
+    "grantee_name": "ECOMMERCE_PYTHON_ROLE",
+    "grant_option": "false"
+  }
+]

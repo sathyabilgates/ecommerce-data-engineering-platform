@@ -1,0 +1,1954 @@
+{
+  "activities": [
+    {
+      "additionalProperties": null,
+      "dataIntegrationUnits": null,
+      "dependsOn": [
+        {
+          "activity": "LOG_PIPELINE_START",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "enableSkipIncompatibleRow": null,
+      "enableStaging": true,
+      "inputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_PRODUCTS_VALID",
+          "type": "DatasetReference"
+        }
+      ],
+      "linkedServiceName": null,
+      "logSettings": null,
+      "logStorageSettings": null,
+      "name": "COPY_PRODUCTS",
+      "onInactiveMarkAs": null,
+      "outputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_STG_PRODUCTS",
+          "type": "DatasetReference"
+        }
+      ],
+      "parallelCopies": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "preserve": null,
+      "preserveRules": null,
+      "redirectIncompatibleRowSettings": null,
+      "sink": {
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "importSettings": {
+          "additionalCopyOptions": null,
+          "additionalFormatOptions": null,
+          "additionalProperties": null,
+          "storageIntegration": null,
+          "type": "SnowflakeImportCopyCommand"
+        },
+        "maxConcurrentConnections": null,
+        "preCopyScript": "TRUNCATE TABLE ECOMMERCE_DB.STAGING.PRODUCTS;",
+        "sinkRetryCount": null,
+        "sinkRetryWait": null,
+        "type": "SnowflakeV2Sink",
+        "writeBatchSize": null,
+        "writeBatchTimeout": null
+      },
+      "skipErrorFile": null,
+      "source": {
+        "additionalColumns": null,
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "formatSettings": {
+          "additionalProperties": null,
+          "compressionProperties": null,
+          "skipLineCount": null,
+          "type": "DelimitedTextReadSettings"
+        },
+        "maxConcurrentConnections": null,
+        "sourceRetryCount": null,
+        "sourceRetryWait": null,
+        "storeSettings": {
+          "additionalProperties": null,
+          "deleteFilesAfterCompletion": null,
+          "disableMetricsCollection": null,
+          "enablePartitionDiscovery": false,
+          "fileListPath": null,
+          "maxConcurrentConnections": null,
+          "modifiedDatetimeEnd": null,
+          "modifiedDatetimeStart": null,
+          "partitionRootPath": null,
+          "recursive": true,
+          "type": "AzureBlobFSReadSettings",
+          "wildcardFileName": null,
+          "wildcardFolderPath": null
+        },
+        "type": "DelimitedTextSource"
+      },
+      "stagingSettings": {
+        "additionalProperties": null,
+        "enableCompression": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_BLOB_STAGING",
+          "type": "LinkedServiceReference"
+        },
+        "path": "stage"
+      },
+      "state": null,
+      "translator": {
+        "mappings": [
+          {
+            "sink": {
+              "name": "PRODUCT_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "product_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "PRODUCT_NAME",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "product_name",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "CATEGORY",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "category",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "PRICE",
+              "physicalType": "NUMBER",
+              "precision": 12,
+              "scale": 2,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "price",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "STOCK_QUANTITY",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "stock_quantity",
+              "physicalType": "String",
+              "type": "String"
+            }
+          }
+        ],
+        "type": "TabularTranslator",
+        "typeConversion": true,
+        "typeConversionSettings": {
+          "allowDataTruncation": true,
+          "treatBooleanAsNumber": false
+        }
+      },
+      "type": "Copy",
+      "userProperties": [],
+      "validateDataConsistency": null
+    },
+    {
+      "additionalProperties": null,
+      "dataIntegrationUnits": null,
+      "dependsOn": [
+        {
+          "activity": "COPY_CUSTOMERS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "enableSkipIncompatibleRow": null,
+      "enableStaging": true,
+      "inputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_ORDERS_VALID",
+          "type": "DatasetReference"
+        }
+      ],
+      "linkedServiceName": null,
+      "logSettings": null,
+      "logStorageSettings": null,
+      "name": "COPY_ORDERS",
+      "onInactiveMarkAs": null,
+      "outputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_STG_ORDERS",
+          "type": "DatasetReference"
+        }
+      ],
+      "parallelCopies": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "preserve": null,
+      "preserveRules": null,
+      "redirectIncompatibleRowSettings": null,
+      "sink": {
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "importSettings": {
+          "additionalCopyOptions": null,
+          "additionalFormatOptions": null,
+          "additionalProperties": null,
+          "storageIntegration": null,
+          "type": "SnowflakeImportCopyCommand"
+        },
+        "maxConcurrentConnections": null,
+        "preCopyScript": "TRUNCATE TABLE ECOMMERCE_DB.STAGING.ORDERS;",
+        "sinkRetryCount": null,
+        "sinkRetryWait": null,
+        "type": "SnowflakeV2Sink",
+        "writeBatchSize": null,
+        "writeBatchTimeout": null
+      },
+      "skipErrorFile": null,
+      "source": {
+        "additionalColumns": null,
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "formatSettings": {
+          "additionalProperties": null,
+          "compressionProperties": null,
+          "skipLineCount": null,
+          "type": "DelimitedTextReadSettings"
+        },
+        "maxConcurrentConnections": null,
+        "sourceRetryCount": null,
+        "sourceRetryWait": null,
+        "storeSettings": {
+          "additionalProperties": null,
+          "deleteFilesAfterCompletion": null,
+          "disableMetricsCollection": null,
+          "enablePartitionDiscovery": false,
+          "fileListPath": null,
+          "maxConcurrentConnections": null,
+          "modifiedDatetimeEnd": null,
+          "modifiedDatetimeStart": null,
+          "partitionRootPath": null,
+          "recursive": true,
+          "type": "AzureBlobFSReadSettings",
+          "wildcardFileName": null,
+          "wildcardFolderPath": null
+        },
+        "type": "DelimitedTextSource"
+      },
+      "stagingSettings": {
+        "additionalProperties": null,
+        "enableCompression": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_BLOB_STAGING",
+          "type": "LinkedServiceReference"
+        },
+        "path": "stage"
+      },
+      "state": null,
+      "translator": {
+        "mappings": [
+          {
+            "sink": {
+              "name": "ORDER_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "order_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "CUSTOMER_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "customer_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "ORDER_DATE",
+              "physicalType": "DATE",
+              "type": "DateTime"
+            },
+            "source": {
+              "name": "order_date",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "ORDER_STATUS",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "order_status",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "TOTAL_AMOUNT",
+              "physicalType": "NUMBER",
+              "precision": 12,
+              "scale": 2,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "total_amount",
+              "physicalType": "String",
+              "type": "String"
+            }
+          }
+        ],
+        "type": "TabularTranslator",
+        "typeConversion": true,
+        "typeConversionSettings": {
+          "allowDataTruncation": true,
+          "treatBooleanAsNumber": false
+        }
+      },
+      "type": "Copy",
+      "userProperties": [],
+      "validateDataConsistency": null
+    },
+    {
+      "additionalProperties": null,
+      "dataIntegrationUnits": null,
+      "dependsOn": [
+        {
+          "activity": "COPY_ORDERS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        },
+        {
+          "activity": "COPY_PRODUCTS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "enableSkipIncompatibleRow": null,
+      "enableStaging": true,
+      "inputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_ORDER_ITEMS_VALID",
+          "type": "DatasetReference"
+        }
+      ],
+      "linkedServiceName": null,
+      "logSettings": null,
+      "logStorageSettings": null,
+      "name": "COPY_ORDER_ITEMS",
+      "onInactiveMarkAs": null,
+      "outputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_STG_ORDER_ITEM",
+          "type": "DatasetReference"
+        }
+      ],
+      "parallelCopies": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "preserve": null,
+      "preserveRules": null,
+      "redirectIncompatibleRowSettings": null,
+      "sink": {
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "importSettings": {
+          "additionalCopyOptions": null,
+          "additionalFormatOptions": null,
+          "additionalProperties": null,
+          "storageIntegration": null,
+          "type": "SnowflakeImportCopyCommand"
+        },
+        "maxConcurrentConnections": null,
+        "preCopyScript": "TRUNCATE TABLE ECOMMERCE_DB.STAGING.ORDER_ITEMS;",
+        "sinkRetryCount": null,
+        "sinkRetryWait": null,
+        "type": "SnowflakeV2Sink",
+        "writeBatchSize": null,
+        "writeBatchTimeout": null
+      },
+      "skipErrorFile": null,
+      "source": {
+        "additionalColumns": null,
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "formatSettings": {
+          "additionalProperties": null,
+          "compressionProperties": null,
+          "skipLineCount": null,
+          "type": "DelimitedTextReadSettings"
+        },
+        "maxConcurrentConnections": null,
+        "sourceRetryCount": null,
+        "sourceRetryWait": null,
+        "storeSettings": {
+          "additionalProperties": null,
+          "deleteFilesAfterCompletion": null,
+          "disableMetricsCollection": null,
+          "enablePartitionDiscovery": false,
+          "fileListPath": null,
+          "maxConcurrentConnections": null,
+          "modifiedDatetimeEnd": null,
+          "modifiedDatetimeStart": null,
+          "partitionRootPath": null,
+          "recursive": true,
+          "type": "AzureBlobFSReadSettings",
+          "wildcardFileName": null,
+          "wildcardFolderPath": null
+        },
+        "type": "DelimitedTextSource"
+      },
+      "stagingSettings": {
+        "additionalProperties": null,
+        "enableCompression": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_BLOB_STAGING",
+          "type": "LinkedServiceReference"
+        },
+        "path": "stage"
+      },
+      "state": null,
+      "translator": {
+        "mappings": [
+          {
+            "sink": {
+              "name": "ORDER_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "order_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "PRODUCT_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "product_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "QUANTITY",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "quantity",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "UNIT_PRICE",
+              "physicalType": "NUMBER",
+              "precision": 12,
+              "scale": 2,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "unit_price",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "SUBTOTAL",
+              "physicalType": "NUMBER",
+              "precision": 14,
+              "scale": 2,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "subtotal",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "ORDER_ITEM_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "order_item_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          }
+        ],
+        "type": "TabularTranslator",
+        "typeConversion": true,
+        "typeConversionSettings": {
+          "allowDataTruncation": true,
+          "treatBooleanAsNumber": false
+        }
+      },
+      "type": "Copy",
+      "userProperties": [],
+      "validateDataConsistency": null
+    },
+    {
+      "additionalProperties": null,
+      "dataIntegrationUnits": null,
+      "dependsOn": [
+        {
+          "activity": "COPY_ORDERS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "enableSkipIncompatibleRow": null,
+      "enableStaging": true,
+      "inputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_PAYMENTS_VALID",
+          "type": "DatasetReference"
+        }
+      ],
+      "linkedServiceName": null,
+      "logSettings": null,
+      "logStorageSettings": null,
+      "name": "COPY_PAYMENTS",
+      "onInactiveMarkAs": null,
+      "outputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_STG_PAYMENTS",
+          "type": "DatasetReference"
+        }
+      ],
+      "parallelCopies": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "preserve": null,
+      "preserveRules": null,
+      "redirectIncompatibleRowSettings": null,
+      "sink": {
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "importSettings": {
+          "additionalCopyOptions": null,
+          "additionalFormatOptions": null,
+          "additionalProperties": null,
+          "storageIntegration": null,
+          "type": "SnowflakeImportCopyCommand"
+        },
+        "maxConcurrentConnections": null,
+        "preCopyScript": "TRUNCATE TABLE ECOMMERCE_DB.STAGING.PAYMENTS;",
+        "sinkRetryCount": null,
+        "sinkRetryWait": null,
+        "type": "SnowflakeV2Sink",
+        "writeBatchSize": null,
+        "writeBatchTimeout": null
+      },
+      "skipErrorFile": null,
+      "source": {
+        "additionalColumns": null,
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "formatSettings": {
+          "additionalProperties": null,
+          "compressionProperties": null,
+          "skipLineCount": null,
+          "type": "DelimitedTextReadSettings"
+        },
+        "maxConcurrentConnections": null,
+        "sourceRetryCount": null,
+        "sourceRetryWait": null,
+        "storeSettings": {
+          "additionalProperties": null,
+          "deleteFilesAfterCompletion": null,
+          "disableMetricsCollection": null,
+          "enablePartitionDiscovery": false,
+          "fileListPath": null,
+          "maxConcurrentConnections": null,
+          "modifiedDatetimeEnd": null,
+          "modifiedDatetimeStart": null,
+          "partitionRootPath": null,
+          "recursive": true,
+          "type": "AzureBlobFSReadSettings",
+          "wildcardFileName": null,
+          "wildcardFolderPath": null
+        },
+        "type": "DelimitedTextSource"
+      },
+      "stagingSettings": {
+        "additionalProperties": null,
+        "enableCompression": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_BLOB_STAGING",
+          "type": "LinkedServiceReference"
+        },
+        "path": "stage"
+      },
+      "state": null,
+      "translator": {
+        "mappings": [
+          {
+            "sink": {
+              "name": "ORDER_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "order_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "PAYMENT_DATE",
+              "physicalType": "DATE",
+              "type": "DateTime"
+            },
+            "source": {
+              "name": "payment_date",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "PAYMENT_METHOD",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "payment_method",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "PAYMENT_STATUS",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "payment_status",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "AMOUNT",
+              "physicalType": "NUMBER",
+              "precision": 12,
+              "scale": 2,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "amount",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "PAYMENT_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "payment_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          }
+        ],
+        "type": "TabularTranslator",
+        "typeConversion": true,
+        "typeConversionSettings": {
+          "allowDataTruncation": true,
+          "treatBooleanAsNumber": false
+        }
+      },
+      "type": "Copy",
+      "userProperties": [],
+      "validateDataConsistency": null
+    },
+    {
+      "additionalProperties": null,
+      "dataIntegrationUnits": null,
+      "dependsOn": [
+        {
+          "activity": "COPY_ORDERS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "enableSkipIncompatibleRow": null,
+      "enableStaging": true,
+      "inputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_DELIVERY_VALID",
+          "type": "DatasetReference"
+        }
+      ],
+      "linkedServiceName": null,
+      "logSettings": null,
+      "logStorageSettings": null,
+      "name": "COPY_DELIVERY",
+      "onInactiveMarkAs": null,
+      "outputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_STG_DELIVERY",
+          "type": "DatasetReference"
+        }
+      ],
+      "parallelCopies": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "preserve": null,
+      "preserveRules": null,
+      "redirectIncompatibleRowSettings": null,
+      "sink": {
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "importSettings": {
+          "additionalCopyOptions": null,
+          "additionalFormatOptions": null,
+          "additionalProperties": null,
+          "storageIntegration": null,
+          "type": "SnowflakeImportCopyCommand"
+        },
+        "maxConcurrentConnections": null,
+        "preCopyScript": "TRUNCATE TABLE ECOMMERCE_DB.STAGING.DELIVERY;",
+        "sinkRetryCount": null,
+        "sinkRetryWait": null,
+        "type": "SnowflakeV2Sink",
+        "writeBatchSize": null,
+        "writeBatchTimeout": null
+      },
+      "skipErrorFile": null,
+      "source": {
+        "additionalColumns": null,
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "formatSettings": {
+          "additionalProperties": null,
+          "compressionProperties": null,
+          "skipLineCount": null,
+          "type": "DelimitedTextReadSettings"
+        },
+        "maxConcurrentConnections": null,
+        "sourceRetryCount": null,
+        "sourceRetryWait": null,
+        "storeSettings": {
+          "additionalProperties": null,
+          "deleteFilesAfterCompletion": null,
+          "disableMetricsCollection": null,
+          "enablePartitionDiscovery": false,
+          "fileListPath": null,
+          "maxConcurrentConnections": null,
+          "modifiedDatetimeEnd": null,
+          "modifiedDatetimeStart": null,
+          "partitionRootPath": null,
+          "recursive": true,
+          "type": "AzureBlobFSReadSettings",
+          "wildcardFileName": null,
+          "wildcardFolderPath": null
+        },
+        "type": "DelimitedTextSource"
+      },
+      "stagingSettings": {
+        "additionalProperties": null,
+        "enableCompression": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_BLOB_STAGING",
+          "type": "LinkedServiceReference"
+        },
+        "path": "stage"
+      },
+      "state": null,
+      "translator": {
+        "mappings": [
+          {
+            "sink": {
+              "name": "ORDER_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "order_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "DELIVERY_DATE",
+              "physicalType": "DATE",
+              "type": "DateTime"
+            },
+            "source": {
+              "name": "delivery_date",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "DELIVERY_STATUS",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "delivery_status",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "COURIER_NAME",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "courier_name",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "TRACKING_NUMBER",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "tracking_number",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "DELIVERY_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "delivery_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          }
+        ],
+        "type": "TabularTranslator",
+        "typeConversion": true,
+        "typeConversionSettings": {
+          "allowDataTruncation": true,
+          "treatBooleanAsNumber": false
+        }
+      },
+      "type": "Copy",
+      "userProperties": [],
+      "validateDataConsistency": null
+    },
+    {
+      "additionalProperties": null,
+      "dataIntegrationUnits": null,
+      "dependsOn": [
+        {
+          "activity": "LOG_PIPELINE_START",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "enableSkipIncompatibleRow": null,
+      "enableStaging": true,
+      "inputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_CUSTOMERS_VALID",
+          "type": "DatasetReference"
+        }
+      ],
+      "linkedServiceName": null,
+      "logSettings": null,
+      "logStorageSettings": null,
+      "name": "COPY_CUSTOMERS",
+      "onInactiveMarkAs": null,
+      "outputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_STG_CUSTOMERS",
+          "type": "DatasetReference"
+        }
+      ],
+      "parallelCopies": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "preserve": null,
+      "preserveRules": null,
+      "redirectIncompatibleRowSettings": null,
+      "sink": {
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "importSettings": {
+          "additionalCopyOptions": null,
+          "additionalFormatOptions": null,
+          "additionalProperties": null,
+          "storageIntegration": null,
+          "type": "SnowflakeImportCopyCommand"
+        },
+        "maxConcurrentConnections": null,
+        "preCopyScript": "TRUNCATE TABLE ECOMMERCE_DB.STAGING.CUSTOMERS;",
+        "sinkRetryCount": null,
+        "sinkRetryWait": null,
+        "type": "SnowflakeV2Sink",
+        "writeBatchSize": null,
+        "writeBatchTimeout": null
+      },
+      "skipErrorFile": null,
+      "source": {
+        "additionalColumns": null,
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "formatSettings": {
+          "additionalProperties": null,
+          "compressionProperties": null,
+          "skipLineCount": null,
+          "type": "DelimitedTextReadSettings"
+        },
+        "maxConcurrentConnections": null,
+        "sourceRetryCount": null,
+        "sourceRetryWait": null,
+        "storeSettings": {
+          "additionalProperties": null,
+          "deleteFilesAfterCompletion": null,
+          "disableMetricsCollection": null,
+          "enablePartitionDiscovery": false,
+          "fileListPath": null,
+          "maxConcurrentConnections": null,
+          "modifiedDatetimeEnd": null,
+          "modifiedDatetimeStart": null,
+          "partitionRootPath": null,
+          "recursive": true,
+          "type": "AzureBlobFSReadSettings",
+          "wildcardFileName": null,
+          "wildcardFolderPath": null
+        },
+        "type": "DelimitedTextSource"
+      },
+      "stagingSettings": {
+        "additionalProperties": null,
+        "enableCompression": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_BLOB_STAGING",
+          "type": "LinkedServiceReference"
+        },
+        "path": "stage"
+      },
+      "state": null,
+      "translator": {
+        "mappings": [
+          {
+            "sink": {
+              "name": "CUSTOMER_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "customer_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "FIRST_NAME",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "first_name",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "LAST_NAME",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "last_name",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "EMAIL",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "email",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "PHONE",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "phone",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "CITY",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "city",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "STATE",
+              "physicalType": "VARCHAR",
+              "type": "String"
+            },
+            "source": {
+              "name": "state",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "REGISTRATION_DATE",
+              "physicalType": "DATE",
+              "type": "DateTime"
+            },
+            "source": {
+              "name": "registration_date",
+              "physicalType": "String",
+              "type": "String"
+            }
+          }
+        ],
+        "type": "TabularTranslator",
+        "typeConversion": true,
+        "typeConversionSettings": {
+          "allowDataTruncation": true,
+          "treatBooleanAsNumber": false
+        }
+      },
+      "type": "Copy",
+      "userProperties": [],
+      "validateDataConsistency": null
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "LOG_DATA_QUALITY",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": "Validate all six Snowflake staging tables before MERGE",
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "VALIDATE_STAGING_DATA",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "CALL ECOMMERCE_DB.ETL.SP_VALIDATE_STAGING_DATA();",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "VALIDATE_STAGING_DATA",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "MERGE_ECOMMERCE_DATA",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.00:10:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "CALL ECOMMERCE_DB.ETL.SP_MERGE_ECOMMERCE_DATA_V2();",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "LOG_PIPELINE_START",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat('CALL ECOMMERCE_DB.AUDIT.SP_LOG_PIPELINE_START(''',pipeline().RunId,''',''',pipeline().Pipeline,''');')",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "COPY_PAYMENTS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        },
+        {
+          "activity": "COPY_DELIVERY",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        },
+        {
+          "activity": "COPY_ORDER_ITEMS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "LOG_DATA_QUALITY",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat('CALL ECOMMERCE_DB.AUDIT.SP_LOG_DATA_QUALITY(''',pipeline().RunId,''');')",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "MERGE_ECOMMERCE_DATA",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "LOG_TABLE_COUNTS",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat('CALL ECOMMERCE_DB.AUDIT.SP_LOG_TABLE_COUNTS(''',pipeline().RunId,''');')",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "LOG_TABLE_COUNTS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "LOG_PIPELINE_SUCCESS",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat('CALL ECOMMERCE_DB.AUDIT.SP_FINALIZE_SUCCESS(''',pipeline().RunId,''');')",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "VALIDATE_STAGING_DATA",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Failed"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "LOG_DQ_FAILURE",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat('CALL ECOMMERCE_DB.AUDIT.SP_LOG_PIPELINE_FAILURE(''',pipeline().RunId,''',''',pipeline().Pipeline,''',''VALIDATE_STAGING_DATA'',''DQ_FAILURE'',''Staging data validation failed. Check DQ audit and ADF Monitor.'',''FAIL'');')",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "LOG_DQ_FAILURE",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Completed"
+          ]
+        }
+      ],
+      "description": null,
+      "errorCode": "DQ_VALIDATION_FAILED",
+      "message": "Staging data quality validation failed",
+      "name": "FAIL_DQ",
+      "onInactiveMarkAs": null,
+      "state": null,
+      "type": "Fail",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "MERGE_ECOMMERCE_DATA",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Failed"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "LOG_MERGE_FAILURE",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat('CALL ECOMMERCE_DB.AUDIT.SP_LOG_PIPELINE_FAILURE(''',pipeline().RunId,''',''',pipeline().Pipeline,''',''MERGE_ECOMMERCE_DATA'',''MERGE_FAILURE'',''Snowflake MERGE execution failed. Check ADF Monitor.'',''PASS'');')",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "LOG_MERGE_FAILURE",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Completed"
+          ]
+        }
+      ],
+      "description": null,
+      "errorCode": "MERGE_EXECUTION_FAILED",
+      "message": "Snowflake MERGE execution failed",
+      "name": "FAIL_MERGE",
+      "onInactiveMarkAs": null,
+      "state": null,
+      "type": "Fail",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "COPY_CUSTOMERS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Failed"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "LOG_CUSTOMERS_FAILURE",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat('CALL ECOMMERCE_DB.AUDIT.SP_LOG_PIPELINE_FAILURE(''',pipeline().RunId,''',''',pipeline().Pipeline,''',''COPY_CUSTOMERS'',''COPY_FAILURE'',''CUSTOMERS copy activity failed. Check ADF Monitor.'',NULL);')",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "COPY_PRODUCTS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Failed"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "LOG_PRODUCTS_FAILURE",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat('CALL ECOMMERCE_DB.AUDIT.SP_LOG_PIPELINE_FAILURE(''',pipeline().RunId,''',''',pipeline().Pipeline,''',''COPY_PRODUCTS'',''COPY_FAILURE'',''PRODUCTS copy activity failed. Check ADF Monitor.'',NULL);')",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "COPY_ORDERS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Failed"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "LOG_ORDERS_FAILURE",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat('CALL ECOMMERCE_DB.AUDIT.SP_LOG_PIPELINE_FAILURE(''',pipeline().RunId,''',''',pipeline().Pipeline,''',''COPY_ORDERS'',''COPY_FAILURE'',''ORDERS copy activity failed. Check ADF Monitor.'',NULL);')",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "COPY_ORDER_ITEMS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Failed"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "LOG_ORDER_ITEMS_FAILURE",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat('CALL ECOMMERCE_DB.AUDIT.SP_LOG_PIPELINE_FAILURE(''',pipeline().RunId,''',''',pipeline().Pipeline,''',''COPY_ORDER_ITEMS'',''COPY_FAILURE'',''ORDER_ITEMS copy activity failed. Check ADF Monitor.'',NULL);')",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "COPY_PAYMENTS",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Failed"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "LOG_PAYMENTS_FAILURE",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat('CALL ECOMMERCE_DB.AUDIT.SP_LOG_PIPELINE_FAILURE(''',pipeline().RunId,''',''',pipeline().Pipeline,''',''COPY_PAYMENTS'',''COPY_FAILURE'',''PAYMENTS copy activity failed. Check ADF Monitor.'',NULL);')",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "COPY_DELIVERY",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Failed"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "LOG_DELIVERY_FAILURE",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat('CALL ECOMMERCE_DB.AUDIT.SP_LOG_PIPELINE_FAILURE(''',pipeline().RunId,''',''',pipeline().Pipeline,''',''COPY_DELIVERY'',''COPY_FAILURE'',''DELIVERY copy activity failed. Check ADF Monitor.'',NULL);')",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "LOG_CUSTOMERS_FAILURE",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Completed"
+          ]
+        }
+      ],
+      "description": null,
+      "errorCode": "CUSTOMERS_COPY_FAILED",
+      "message": "Customers data copy failed",
+      "name": "FAIL_CUSTOMERS",
+      "onInactiveMarkAs": null,
+      "state": null,
+      "type": "Fail",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "LOG_DELIVERY_FAILURE",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Completed"
+          ]
+        }
+      ],
+      "description": null,
+      "errorCode": "DELIVERY_COPY_FAILED",
+      "message": "Delivery data copy failed",
+      "name": "FAIL_DELIVERY",
+      "onInactiveMarkAs": null,
+      "state": null,
+      "type": "Fail",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "LOG_PAYMENTS_FAILURE",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Completed"
+          ]
+        }
+      ],
+      "description": null,
+      "errorCode": "PAYMENTS_COPY_FAILED",
+      "message": "Payments data copy failed",
+      "name": "FAIL_PAYMENTS",
+      "onInactiveMarkAs": null,
+      "state": null,
+      "type": "Fail",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "LOG_ORDERS_FAILURE",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Completed"
+          ]
+        }
+      ],
+      "description": null,
+      "errorCode": "ORDERS_COPY_FAILED",
+      "message": "Orders data copy failed",
+      "name": "FAIL_ORDERS",
+      "onInactiveMarkAs": null,
+      "state": null,
+      "type": "Fail",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "LOG_ORDER_ITEMS_FAILURE",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Completed"
+          ]
+        }
+      ],
+      "description": null,
+      "errorCode": "ORDER_ITEMS_COPY_FAILED",
+      "message": "Order items data copy failed",
+      "name": "FAIL_ORDER_ITEMS",
+      "onInactiveMarkAs": null,
+      "state": null,
+      "type": "Fail",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "LOG_PRODUCTS_FAILURE",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Completed"
+          ]
+        }
+      ],
+      "description": null,
+      "errorCode": "PRODUCTS_COPY_FAILED",
+      "message": "Products data copy failed",
+      "name": "FAIL_PRODUCTS",
+      "onInactiveMarkAs": null,
+      "state": null,
+      "type": "Fail",
+      "userProperties": []
+    }
+  ],
+  "additionalProperties": null,
+  "annotations": [],
+  "concurrency": 1,
+  "description": "E-Commerce data ingestion and Snowflake processing pipeline",
+  "folder": null,
+  "name": "PL_ECOMMERCE_TO_SNOWFLAKE",
+  "parameters": null,
+  "policy": {
+    "elapsedTimeMetric": {
+      "duration": null
+    }
+  },
+  "runDimensions": null,
+  "type": "Microsoft.DataFactory/factories/pipelines",
+  "variables": null
+}

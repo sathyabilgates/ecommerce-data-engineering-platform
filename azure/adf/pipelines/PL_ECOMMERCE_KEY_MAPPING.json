@@ -1,0 +1,453 @@
+{
+  "activities": [
+    {
+      "additionalProperties": null,
+      "dataIntegrationUnits": null,
+      "dependsOn": [],
+      "description": null,
+      "enableSkipIncompatibleRow": null,
+      "enableStaging": true,
+      "inputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_KM_ORDER_ITEMS",
+          "type": "DatasetReference"
+        }
+      ],
+      "linkedServiceName": null,
+      "logSettings": null,
+      "logStorageSettings": null,
+      "name": "COPY_KM_ORDER_ITEMS",
+      "onInactiveMarkAs": null,
+      "outputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_SF_KM_ORDER_ITEMS",
+          "type": "DatasetReference"
+        }
+      ],
+      "parallelCopies": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "preserve": null,
+      "preserveRules": null,
+      "redirectIncompatibleRowSettings": null,
+      "sink": {
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "importSettings": {
+          "additionalCopyOptions": null,
+          "additionalFormatOptions": null,
+          "additionalProperties": null,
+          "storageIntegration": null,
+          "type": "SnowflakeImportCopyCommand"
+        },
+        "maxConcurrentConnections": null,
+        "preCopyScript": "TRUNCATE TABLE ECOMMERCE_DB.KEY_MAPPING.ORDER_ITEMS_KEY_MAPPING;",
+        "sinkRetryCount": null,
+        "sinkRetryWait": null,
+        "type": "SnowflakeV2Sink",
+        "writeBatchSize": null,
+        "writeBatchTimeout": null
+      },
+      "skipErrorFile": null,
+      "source": {
+        "additionalColumns": null,
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "formatSettings": {
+          "additionalProperties": null,
+          "compressionProperties": null,
+          "skipLineCount": null,
+          "type": "DelimitedTextReadSettings"
+        },
+        "maxConcurrentConnections": null,
+        "sourceRetryCount": null,
+        "sourceRetryWait": null,
+        "storeSettings": {
+          "additionalProperties": null,
+          "deleteFilesAfterCompletion": null,
+          "disableMetricsCollection": null,
+          "enablePartitionDiscovery": false,
+          "fileListPath": null,
+          "maxConcurrentConnections": null,
+          "modifiedDatetimeEnd": null,
+          "modifiedDatetimeStart": null,
+          "partitionRootPath": null,
+          "recursive": true,
+          "type": "AzureBlobFSReadSettings",
+          "wildcardFileName": null,
+          "wildcardFolderPath": null
+        },
+        "type": "DelimitedTextSource"
+      },
+      "stagingSettings": {
+        "additionalProperties": null,
+        "enableCompression": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_BLOB_STAGING",
+          "type": "LinkedServiceReference"
+        },
+        "path": "stage"
+      },
+      "state": null,
+      "translator": {
+        "mappings": [
+          {
+            "sink": {
+              "name": "ORDER_ITEM_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "order_item_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "ORDER_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "order_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "PRODUCT_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "product_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          }
+        ],
+        "type": "TabularTranslator",
+        "typeConversion": true,
+        "typeConversionSettings": {
+          "allowDataTruncation": true,
+          "treatBooleanAsNumber": false
+        }
+      },
+      "type": "Copy",
+      "userProperties": [],
+      "validateDataConsistency": null
+    },
+    {
+      "additionalProperties": null,
+      "dataIntegrationUnits": null,
+      "dependsOn": [],
+      "description": null,
+      "enableSkipIncompatibleRow": null,
+      "enableStaging": true,
+      "inputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_KM_PAYMENTS",
+          "type": "DatasetReference"
+        }
+      ],
+      "linkedServiceName": null,
+      "logSettings": null,
+      "logStorageSettings": null,
+      "name": "COPY_KM_PAYMENTS",
+      "onInactiveMarkAs": null,
+      "outputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_SF_KM_PAYMENTS",
+          "type": "DatasetReference"
+        }
+      ],
+      "parallelCopies": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "preserve": null,
+      "preserveRules": null,
+      "redirectIncompatibleRowSettings": null,
+      "sink": {
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "importSettings": {
+          "additionalCopyOptions": null,
+          "additionalFormatOptions": null,
+          "additionalProperties": null,
+          "storageIntegration": null,
+          "type": "SnowflakeImportCopyCommand"
+        },
+        "maxConcurrentConnections": null,
+        "preCopyScript": "TRUNCATE TABLE ECOMMERCE_DB.KEY_MAPPING.PAYMENTS_KEY_MAPPING;",
+        "sinkRetryCount": null,
+        "sinkRetryWait": null,
+        "type": "SnowflakeV2Sink",
+        "writeBatchSize": null,
+        "writeBatchTimeout": null
+      },
+      "skipErrorFile": null,
+      "source": {
+        "additionalColumns": null,
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "formatSettings": {
+          "additionalProperties": null,
+          "compressionProperties": null,
+          "skipLineCount": null,
+          "type": "DelimitedTextReadSettings"
+        },
+        "maxConcurrentConnections": null,
+        "sourceRetryCount": null,
+        "sourceRetryWait": null,
+        "storeSettings": {
+          "additionalProperties": null,
+          "deleteFilesAfterCompletion": null,
+          "disableMetricsCollection": null,
+          "enablePartitionDiscovery": false,
+          "fileListPath": null,
+          "maxConcurrentConnections": null,
+          "modifiedDatetimeEnd": null,
+          "modifiedDatetimeStart": null,
+          "partitionRootPath": null,
+          "recursive": true,
+          "type": "AzureBlobFSReadSettings",
+          "wildcardFileName": null,
+          "wildcardFolderPath": null
+        },
+        "type": "DelimitedTextSource"
+      },
+      "stagingSettings": {
+        "additionalProperties": null,
+        "enableCompression": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_BLOB_STAGING",
+          "type": "LinkedServiceReference"
+        },
+        "path": "stage"
+      },
+      "state": null,
+      "translator": {
+        "mappings": [
+          {
+            "sink": {
+              "name": "PAYMENT_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "payment_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "ORDER_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "order_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          }
+        ],
+        "type": "TabularTranslator",
+        "typeConversion": true,
+        "typeConversionSettings": {
+          "allowDataTruncation": true,
+          "treatBooleanAsNumber": false
+        }
+      },
+      "type": "Copy",
+      "userProperties": [],
+      "validateDataConsistency": null
+    },
+    {
+      "additionalProperties": null,
+      "dataIntegrationUnits": null,
+      "dependsOn": [],
+      "description": null,
+      "enableSkipIncompatibleRow": null,
+      "enableStaging": true,
+      "inputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_KM_DELIVERY",
+          "type": "DatasetReference"
+        }
+      ],
+      "linkedServiceName": null,
+      "logSettings": null,
+      "logStorageSettings": null,
+      "name": "COPY_KM_DELIVERY",
+      "onInactiveMarkAs": null,
+      "outputs": [
+        {
+          "parameters": {},
+          "referenceName": "DS_SF_KM_DELIVERY",
+          "type": "DatasetReference"
+        }
+      ],
+      "parallelCopies": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "preserve": null,
+      "preserveRules": null,
+      "redirectIncompatibleRowSettings": null,
+      "sink": {
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "importSettings": {
+          "additionalCopyOptions": null,
+          "additionalFormatOptions": null,
+          "additionalProperties": null,
+          "storageIntegration": null,
+          "type": "SnowflakeImportCopyCommand"
+        },
+        "maxConcurrentConnections": null,
+        "preCopyScript": "TRUNCATE TABLE ECOMMERCE_DB.KEY_MAPPING.DELIVERY_KEY_MAPPING;",
+        "sinkRetryCount": null,
+        "sinkRetryWait": null,
+        "type": "SnowflakeV2Sink",
+        "writeBatchSize": null,
+        "writeBatchTimeout": null
+      },
+      "skipErrorFile": null,
+      "source": {
+        "additionalColumns": null,
+        "additionalProperties": null,
+        "disableMetricsCollection": null,
+        "formatSettings": {
+          "additionalProperties": null,
+          "compressionProperties": null,
+          "skipLineCount": null,
+          "type": "DelimitedTextReadSettings"
+        },
+        "maxConcurrentConnections": null,
+        "sourceRetryCount": null,
+        "sourceRetryWait": null,
+        "storeSettings": {
+          "additionalProperties": null,
+          "deleteFilesAfterCompletion": null,
+          "disableMetricsCollection": null,
+          "enablePartitionDiscovery": false,
+          "fileListPath": null,
+          "maxConcurrentConnections": null,
+          "modifiedDatetimeEnd": null,
+          "modifiedDatetimeStart": null,
+          "partitionRootPath": null,
+          "recursive": true,
+          "type": "AzureBlobFSReadSettings",
+          "wildcardFileName": null,
+          "wildcardFolderPath": null
+        },
+        "type": "DelimitedTextSource"
+      },
+      "stagingSettings": {
+        "additionalProperties": null,
+        "enableCompression": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_BLOB_STAGING",
+          "type": "LinkedServiceReference"
+        },
+        "path": "stage"
+      },
+      "state": null,
+      "translator": {
+        "mappings": [
+          {
+            "sink": {
+              "name": "DELIVERY_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "delivery_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          },
+          {
+            "sink": {
+              "name": "ORDER_ID",
+              "physicalType": "NUMBER",
+              "precision": 10,
+              "scale": 0,
+              "type": "Decimal"
+            },
+            "source": {
+              "name": "order_id",
+              "physicalType": "String",
+              "type": "String"
+            }
+          }
+        ],
+        "type": "TabularTranslator",
+        "typeConversion": true,
+        "typeConversionSettings": {
+          "allowDataTruncation": true,
+          "treatBooleanAsNumber": false
+        }
+      },
+      "type": "Copy",
+      "userProperties": [],
+      "validateDataConsistency": null
+    }
+  ],
+  "additionalProperties": null,
+  "annotations": [],
+  "concurrency": 1,
+  "description": null,
+  "folder": null,
+  "name": "PL_ECOMMERCE_KEY_MAPPING",
+  "parameters": null,
+  "policy": {
+    "elapsedTimeMetric": {
+      "duration": null
+    }
+  },
+  "runDimensions": null,
+  "type": "Microsoft.DataFactory/factories/pipelines",
+  "variables": null
+}

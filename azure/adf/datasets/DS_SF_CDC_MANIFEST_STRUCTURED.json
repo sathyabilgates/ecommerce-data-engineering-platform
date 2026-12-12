@@ -1,0 +1,21 @@
+{
+  "name": "DS_SF_CDC_MANIFEST_STRUCTURED",
+  "properties": {
+    "additionalProperties": null,
+    "annotations": [],
+    "description": null,
+    "folder": null,
+    "linkedServiceName": {
+      "parameters": null,
+      "referenceName": "LS_SNOWFLAKE_ECOMMERCE_SECURE",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": null,
+    "schema": [],
+    "schemaTypePropertiesSchema": "CDC",
+    "structure": null,
+    "table": "MANIFEST_STRUCTURED_LANDING",
+    "type": "SnowflakeV2Table"
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

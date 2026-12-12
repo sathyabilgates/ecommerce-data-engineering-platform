@@ -1,0 +1,130 @@
+{
+  "activities": [
+    {
+      "additionalProperties": null,
+      "dependsOn": [],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE_SECURE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "RUN_CURATED_PIPELINE",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.01:00:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat(\n    'CALL ECOMMERCE_DB.ORCHESTRATION.SP_RUN_CURATED_PIPELINE(''',\n    pipeline().RunId,\n    ''');'\n)",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "RUN_CURATED_PIPELINE",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "linkedServiceName": {
+        "parameters": null,
+        "referenceName": "LS_SNOWFLAKE_ECOMMERCE_SECURE",
+        "type": "LinkedServiceReference"
+      },
+      "logSettings": null,
+      "name": "VERIFY_CURATED_RESULT",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.00:10:00"
+      },
+      "returnMultistatementResult": null,
+      "scriptBlockExecutionTimeout": "02:00:00",
+      "scripts": [
+        {
+          "parameters": null,
+          "text": "@concat(\n    'SELECT RUN_STATUS, ',\n    'IFF(READY_FOR_REPORTING, ''YES'', ''NO'') AS REPORTING_READY, ',\n    'COALESCE(ERROR_MESSAGE, '''') AS ERROR_MESSAGE ',\n    'FROM ECOMMERCE_DB.ORCHESTRATION.VW_CURATED_RUN_HISTORY ',\n    'WHERE ADF_RUN_ID = ''',\n    pipeline().RunId,\n    ''' ORDER BY STARTED_AT DESC, RUN_ID DESC LIMIT 1;'\n)",
+          "type": "Query"
+        }
+      ],
+      "state": null,
+      "type": "Script",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "dependsOn": [
+        {
+          "activity": "VERIFY_CURATED_RESULT",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "expression": {
+        "type": "Expression",
+        "value": "@and(\n    equals(\n        activity('VERIFY_CURATED_RESULT').output.resultSets[0].rows[0].REPORTING_READY,\n        'YES'\n    ),\n    or(\n        equals(\n            activity('VERIFY_CURATED_RESULT').output.resultSets[0].rows[0].RUN_STATUS,\n            'SUCCESS'\n        ),\n        equals(\n            activity('VERIFY_CURATED_RESULT').output.resultSets[0].rows[0].RUN_STATUS,\n            'SUCCESS_WITH_WARNINGS'\n        )\n    )\n)"
+      },
+      "ifFalseActivities": [
+        {
+          "additionalProperties": null,
+          "dependsOn": [],
+          "description": null,
+          "errorCode": "CURATED_VALIDATION_FAILED",
+          "message": "@concat(     'Curated pipeline blocked. Status: ',     activity('VERIFY_CURATED_RESULT').output.resultSets[0].rows[0].RUN_STATUS,     ' | Details: ',     activity('VERIFY_CURATED_RESULT').output.resultSets[0].rows[0].ERROR_MESSAGE )",
+          "name": "FAIL_CURATED_VALIDATION",
+          "onInactiveMarkAs": null,
+          "state": null,
+          "type": "Fail",
+          "userProperties": []
+        }
+      ],
+      "ifTrueActivities": null,
+      "name": "CHECK_REPORTING_READY",
+      "onInactiveMarkAs": null,
+      "state": null,
+      "type": "IfCondition",
+      "userProperties": []
+    }
+  ],
+  "additionalProperties": null,
+  "annotations": [],
+  "concurrency": 1,
+  "description": null,
+  "folder": null,
+  "name": "PL_ECOMMERCE_CURATED_INCREMENTAL",
+  "parameters": null,
+  "policy": {
+    "elapsedTimeMetric": {
+      "duration": null
+    }
+  },
+  "runDimensions": null,
+  "type": "Microsoft.DataFactory/factories/pipelines",
+  "variables": null
+}

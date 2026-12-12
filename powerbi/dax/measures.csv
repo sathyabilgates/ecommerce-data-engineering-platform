@@ -1,0 +1,430 @@
+Measure_Name,Table_Name,DAX_Expression,Data_Type,Format_String
+Active Customers Display,_MEASURES,"
+FORMAT(
+    COALESCE([Total Active Customers], 0),
+    ""#,##0""
+)",Text,
+Average Customer Value,_MEASURES,"
+DIVIDE(
+    [Total Order Value],
+    [Total Active Customers],
+    0
+)",Currency,
+Average Customer Value Display,_MEASURES,"
+""₹"" &
+FORMAT(
+    DIVIDE([Average Customer Value], 100000),
+    ""0.00""
+) & "" L""",Text,
+Average Delivery Days,_MEASURES,"
+CALCULATE(
+    AVERAGE(FACT_DELIVERY[DELIVERY_DAYS]),
+    DIM_DELIVERY_STATUS[DELIVERY_STATUS] = ""DELIVERED"",
+    FACT_DELIVERY[DELIVERY_DAYS] >= 0,
+    NOT ISBLANK(FACT_DELIVERY[DELIVERY_DAYS])
+)",Number,
+Average Delivery Days Display,_MEASURES,"
+        FORMAT([Average Delivery Days], ""0.00"") & "" Days""",Text,
+Average Order Value,_MEASURES,"
+DIVIDE(
+    [Total Order Value],
+    [Total Orders],
+    0
+)",Currency,
+Average Order Value Display,_MEASURES,"
+FORMAT(
+    DIVIDE([Average Order Value], 100000),
+    ""₹0.00""
+) & "" L""",Text,
+Average Order Value per Customer,_MEASURES,"
+DIVIDE(
+    [Total Order Value],
+    [Purchasing Customers],
+    0
+)",Currency,
+Average Orders per Customer,_MEASURES,"
+DIVIDE(
+    [Total Orders],
+    [Purchasing Customers],
+    0
+)",Number,
+Average Selling Price,_MEASURES,"
+DIVIDE(
+    [Total Sales Amount],
+    [Total Quantity Sold],
+    0
+)",Currency,
+Average Selling Price Display,_MEASURES,"
+""₹"" & FORMAT(
+    [Average Selling Price],
+    ""#,##0""
+)",Text,
+Cancelled Deliveries,_MEASURES,"
+CALCULATE(
+    [Total Deliveries],
+    DIM_DELIVERY_STATUS[DELIVERY_STATUS] = ""CANCELLED""
+)",Integer,
+Cancelled Orders,_MEASURES,"
+CALCULATE(
+    [Total Orders],
+    DIM_ORDER_STATUS[ORDER_STATUS] = ""CANCELLED""
+)",Integer,
+Collections by Payment Date,_MEASURES,"
+CALCULATE(
+    [Total Collections],
+    USERELATIONSHIP(
+        FACT_PAYMENTS[PAYMENT_DATE_KEY],
+        DIM_DATE[DATE_KEY]
+    )
+)",Currency,
+Collections Display,_MEASURES,"
+FORMAT(
+    DIVIDE([Total Collections], 10000000),
+    ""₹0.00""
+) & "" Cr""",Text,
+Collections_Display,_MEASURES,"
+""₹"" &
+FORMAT(
+    DIVIDE(COALESCE([Total Collections], 0), 10000000),
+    ""0.00""
+) & "" Cr""",Text,
+Delivered Orders,_MEASURES,"
+CALCULATE(
+    [Total Orders],
+    DIM_ORDER_STATUS[ORDER_STATUS] = ""DELIVERED""
+)",Integer,
+Delivered Shipments,_MEASURES,"
+CALCULATE(
+    [Total Deliveries],
+    DIM_DELIVERY_STATUS[DELIVERY_STATUS] = ""DELIVERED""
+)",Integer,
+Delivered Shipments by Delivery Date,_MEASURES,"
+        CALCULATE(
+            [Delivered Shipments],
+            USERELATIONSHIP(
+                FACT_DELIVERY[DELIVERY_DATE_KEY],
+                DIM_DATE[DATE_KEY]
+            )
+        )",Integer,
+Delivered Shipments Display,_MEASURES,"
+        FORMAT([Delivered Shipments], ""#,##0"")",Text,
+Delivery Success Rate,_MEASURES,"
+DIVIDE(
+    [Delivered Shipments],
+    [Total Deliveries],
+    0
+)",Number,
+Delivery Success Rate Display,_MEASURES,"
+        FORMAT([Delivery Success Rate], ""0.00%"")",Text,
+Failed Amount,_MEASURES,"
+CALCULATE(
+    [Total Payment Amount],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = ""FAILED""
+)",Currency,
+Failed Amount Display,_MEASURES,"
+""₹"" &
+FORMAT(
+    DIVIDE(COALESCE([Failed Amount], 0), 10000000),
+    ""0.00""
+) & "" Cr""",Text,
+Failed Payment Amount,_MEASURES,"
+CALCULATE(
+    [Total Payment Amount],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = ""FAILED""
+)",Currency,
+Failed Payments,_MEASURES,"
+CALCULATE(
+    [Total Payments],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = ""FAILED""
+)",Integer,
+In Transit Deliveries,_MEASURES,"
+CALCULATE(
+    [Total Deliveries],
+    DIM_DELIVERY_STATUS[DELIVERY_STATUS] = ""IN TRANSIT""
+)",Integer,
+In Transit Deliveries Display,_MEASURES,"
+        FORMAT([In Transit Deliveries], ""#,##0"")",Text,
+Measure,_MEASURES,BLANK(),Integer,
+Monthly Sales Growth %,_MEASURES,"
+VAR PreviousSales =
+    [Previous Month Sales]
+RETURN
+    IF(
+        NOT ISBLANK(PreviousSales)
+            && PreviousSales <> 0,
+        DIVIDE(
+            [Total Sales Amount] - PreviousSales,
+            PreviousSales
+        )
+    )",Number,
+One Time Customers,_MEASURES,"
+[Total Active Customers] - [Repeat Customers]",Integer,
+Order Cancellation Rate,_MEASURES,"
+DIVIDE(
+    [Cancelled Orders],
+    [Total Orders],
+    0
+)",Number,
+Order Completion Rate,_MEASURES,"
+DIVIDE(
+    [Delivered Orders],
+    [Total Orders],
+    0
+)",Number,
+Order Items Display,_MEASURES,"
+FORMAT([Total Order Items], ""#,##0"")",Text,
+Order Value Display,_MEASURES,"
+FORMAT(
+    DIVIDE([Total Order Value], 10000000),
+    ""₹0.00""
+) & "" Cr""",Text,
+Payment Collection Rate,_MEASURES,"
+DIVIDE(
+    [Successful Payment Amount],
+    [Total Payment Amount],
+    0
+)",Number,
+Payment Failure Rate,_MEASURES,"
+DIVIDE(
+    [Failed Payments],
+    [Total Payments],
+    0
+)",Number,
+Payment Success Rate,_MEASURES,"
+DIVIDE(
+    [Successful Payments],
+    [Total Payments],
+    0
+)",Number,
+Payment Success Rate Display,_MEASURES,"
+FORMAT(
+    [Payment Success Rate],
+    ""0.00%""
+)",Text,
+Payments by Payment Date,_MEASURES,"
+CALCULATE(
+    [Total Payment Amount],
+    USERELATIONSHIP(
+        FACT_PAYMENTS[PAYMENT_DATE_KEY],
+        DIM_DATE[DATE_KEY]
+    )
+)",Currency,
+Pending Amount,_MEASURES,"
+CALCULATE(
+    [Total Payment Amount],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = ""PENDING""
+)",Currency,
+Pending Amount Display,_MEASURES,"
+""₹"" &
+FORMAT(
+    DIVIDE(COALESCE([Pending Amount], 0), 10000000),
+    ""0.00""
+) & "" Cr""",Text,
+Pending Deliveries,_MEASURES,"
+CALCULATE(
+    [Total Deliveries],
+    DIM_DELIVERY_STATUS[DELIVERY_STATUS] = ""PENDING""
+)",Integer,
+Pending Deliveries Display,_MEASURES,"
+        FORMAT([Pending Deliveries], ""#,##0"")",Text,
+Pending Payment Amount,_MEASURES,"
+CALCULATE(
+    [Total Payment Amount],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = ""PENDING""
+)",Currency,
+Pending Payments,_MEASURES,"
+CALCULATE(
+    [Total Payments],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = ""PENDING""
+)",Integer,
+Previous Month Sales,_MEASURES,"
+VAR CurrentDate =
+    MAX(DIM_DATE[FULL_DATE])
+VAR StartDate =
+    EOMONTH(CurrentDate, -2) + 1
+VAR EndDate =
+    EOMONTH(CurrentDate, -1)
+RETURN
+    IF(
+        HASONEVALUE(DIM_DATE[YEAR_MONTH])
+            && NOT ISBLANK(CurrentDate),
+        CALCULATE(
+            [Total Sales Amount],
+            FILTER(
+                ALL(DIM_DATE),
+                DIM_DATE[FULL_DATE] >= StartDate
+                    && DIM_DATE[FULL_DATE] <= EndDate
+            )
+        )
+    )",Currency,
+Previous Year Sales,_MEASURES,"
+VAR CurrentYear =
+    SELECTEDVALUE(DIM_DATE[YEAR_NUMBER])
+RETURN
+    IF(
+        NOT ISBLANK(CurrentYear)
+            && CurrentYear > 0,
+        CALCULATE(
+            [Total Sales Amount],
+            FILTER(
+                ALL(DIM_DATE),
+                DIM_DATE[YEAR_NUMBER] = CurrentYear - 1
+            )
+        )
+    )",Currency,
+Processing Orders,_MEASURES,"
+CALCULATE(
+    [Total Orders],
+    DIM_ORDER_STATUS[ORDER_STATUS] = ""PROCESSING""
+)",Integer,
+Products Sold,_MEASURES,"
+DISTINCTCOUNT(FACT_SALES[PRODUCT_ID])",Integer,
+Purchasing Customers,_MEASURES,"
+DISTINCTCOUNT(FACT_ORDERS[CUSTOMER_ID])",Integer,
+Quantity Sold Display,_MEASURES,"
+FORMAT([Total Quantity Sold], ""#,##0"")",Text,
+Repeat Customer Rate,_MEASURES,"
+DIVIDE(
+    [Repeat Customers],
+    [Purchasing Customers],
+    0
+)",Number,
+Repeat Customer Rate Display,_MEASURES,"
+FORMAT([Repeat Customer Rate], ""0.00%"")",Text,
+Repeat Customers,_MEASURES,"
+COUNTROWS(
+    FILTER(
+        VALUES(FACT_ORDERS[CUSTOMER_ID]),
+        CALCULATE([Total Orders]) > 1
+    )
+)",Integer,
+Repeat Customers Display,_MEASURES,"
+FORMAT([Repeat Customers], ""#,##0"")",Text,
+Sales Amount Display,_MEASURES,"
+""₹"" & FORMAT(
+    DIVIDE([Total Sales Amount], 10000000),
+    ""0.00""
+) & "" Cr""",Text,
+Shipments by Delivery Date,_MEASURES,"
+CALCULATE(
+    [Delivered Shipments],
+    USERELATIONSHIP(
+        FACT_DELIVERY[DELIVERY_DATE_KEY],
+        DIM_DATE[DATE_KEY]
+    )
+)",Integer,
+Shipped Orders,_MEASURES,"
+CALCULATE(
+    [Total Orders],
+    DIM_ORDER_STATUS[ORDER_STATUS] = ""SHIPPED""
+)",Integer,
+Stock Quantity Display,_MEASURES,"
+FORMAT([Total Stock Quantity], ""#,##0"")",Text,
+Successful Payment Amount,_MEASURES,"
+CALCULATE(
+    [Total Payment Amount],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = ""SUCCESS""
+)",Currency,
+Successful Payments,_MEASURES,"
+CALCULATE(
+    [Total Payments],
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = ""SUCCESS""
+)",Integer,
+Total Active Customers,_MEASURES,"
+DISTINCTCOUNTNOBLANK(FACT_ORDERS[CUSTOMER_ID])",Integer,
+Total Active Products,_MEASURES,"
+CALCULATE(
+    DISTINCTCOUNT(DIM_PRODUCT[PRODUCT_ID]),
+    DIM_PRODUCT[IS_CURRENT] = TRUE(),
+    DIM_PRODUCT[IS_DELETED] = FALSE(),
+    DIM_PRODUCT[PRODUCT_KEY] <> 0
+)",Integer,
+Total Available Stock,_MEASURES,"
+CALCULATE(
+    SUM(DIM_PRODUCT[STOCK_QUANTITY]),
+    DIM_PRODUCT[IS_CURRENT] = TRUE(),
+    DIM_PRODUCT[IS_DELETED] = FALSE(),
+    DIM_PRODUCT[PRODUCT_KEY] <> 0
+)",Integer,
+Total Collections,_MEASURES,"
+CALCULATE(
+    SUM(FACT_PAYMENTS[PAYMENT_AMOUNT]),
+    DIM_PAYMENT_STATUS[PAYMENT_STATUS] = ""SUCCESS""
+)",Currency,
+Total Customers,_MEASURES,"
+CALCULATE(
+    DISTINCTCOUNTNOBLANK(DIM_CUSTOMER[CUSTOMER_ID]),
+    DIM_CUSTOMER[IS_CURRENT] = TRUE(),
+    DIM_CUSTOMER[IS_DELETED] = FALSE(),
+    DIM_CUSTOMER[CUSTOMER_KEY] <> 0
+)",Integer,
+Total Customers Display,_MEASURES,"
+FORMAT([Total Customers], ""#,##0"")",Text,
+Total Deliveries,_MEASURES,"
+DISTINCTCOUNT(FACT_DELIVERY[DELIVERY_ID])",Integer,
+Total Order Items,_MEASURES,"
+COUNTROWS(FACT_SALES)",Integer,
+Total Order Value,_MEASURES,"
+SUM(FACT_ORDERS[TOTAL_AMOUNT])",Currency,
+Total Orders,_MEASURES,"
+DISTINCTCOUNT(FACT_ORDERS[ORDER_ID])",Integer,
+Total Orders Display,_MEASURES,"
+FORMAT([Total Orders], ""#,##0"")",Text,
+Total Payment Amount,_MEASURES,"
+SUM(FACT_PAYMENTS[PAYMENT_AMOUNT])",Currency,
+Total Payment Amount Display,_MEASURES,"
+""₹"" &
+FORMAT(
+    DIVIDE(COALESCE([Total Payment Amount], 0), 10000000),
+    ""0.00""
+) & "" Cr""",Text,
+Total Payments,_MEASURES,"
+DISTINCTCOUNT(FACT_PAYMENTS[PAYMENT_ID])",Integer,
+Total Quantity Sold,_MEASURES,"
+SUM(FACT_SALES[QUANTITY])",Integer,
+Total Sales Amount,_MEASURES,"
+SUM(FACT_SALES[SALES_AMOUNT])",Currency,
+Total Sales in Crores,_MEASURES,"
+DIVIDE([Total Sales Amount], 10000000, 0)",Currency,
+Total Sales Transactions,_MEASURES,"
+COUNTROWS(FACT_SALES)",Integer,
+Total Shipments,_MEASURES,"
+        COUNTROWS(FACT_DELIVERY)",Integer,
+Total Shipments Display,_MEASURES,"
+        FORMAT([Total Shipments], ""#,##0"")",Text,
+Total Stock Quantity,_MEASURES,"
+CALCULATE(
+    SUM(DIM_PRODUCT[STOCK_QUANTITY]),
+    DIM_PRODUCT[IS_CURRENT] = TRUE(),
+    DIM_PRODUCT[IS_DELETED] = FALSE(),
+    DIM_PRODUCT[PRODUCT_KEY] <> 0
+)",Integer,
+Total Transactions,_MEASURES,"
+COUNTROWS(FACT_PAYMENTS)",Integer,
+Total Transactions Display,_MEASURES,"
+FORMAT(
+    COALESCE([Total Transactions], 0),
+    ""#,##0""
+)",Text,
+YoY Sales Growth %,_MEASURES,"
+VAR PreviousSales =
+    [Previous Year Sales]
+VAR CurrentYear =
+    SELECTEDVALUE(DIM_DATE[YEAR_NUMBER])
+VAR CurrentSales =
+    CALCULATE(
+        [Total Sales Amount],
+        FILTER(
+            ALL(DIM_DATE),
+            DIM_DATE[YEAR_NUMBER] = CurrentYear
+        )
+    )
+RETURN
+    IF(
+        NOT ISBLANK(PreviousSales)
+            && PreviousSales <> 0,
+        DIVIDE(
+            CurrentSales - PreviousSales,
+            PreviousSales
+        )
+    )",Number,

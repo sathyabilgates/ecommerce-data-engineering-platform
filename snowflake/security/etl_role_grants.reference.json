@@ -1,0 +1,534 @@
+[
+  {
+    "privilege": "USAGE",
+    "granted_on": "DATABASE",
+    "name": "ECOMMERCE_DB",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "INTEGRATION",
+    "name": "ECOMMERCE_AZURE_STAGE_INT",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_CHECK_CDC_REPLAY(VARCHAR)",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_FINALIZE_CDC_BATCH(VARCHAR, NUMBER, NUMBER, NUMBER)",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_INGEST_CDC_EVENTS(VARCHAR, VARCHAR, VARCHAR)",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_INGEST_CDC_MANIFEST(VARCHAR, VARCHAR)",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_PROCESS_CDC_BATCH(VARCHAR)",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_PROCESS_CDC_TEST_BATCH(VARCHAR)",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_PROCESS_CDC_TEST_BATCH_V2(VARCHAR)",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_TEST_CDC_VALIDATION()",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_VALIDATE_CDC_BATCH(VARCHAR, NUMBER, NUMBER, NUMBER, NUMBER, NUMBER, NUMBER)",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_VALIDATE_CDC_BATCH_V2(VARCHAR, NUMBER, NUMBER, NUMBER, NUMBER, NUMBER, NUMBER)",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_VALIDATE_CDC_MANIFEST(VARCHAR)",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_VALIDATE_CDC_REFERENTIAL_INTEGRITY()",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.CDC.SP_VERIFY_BATCH_RECEIPT(VARCHAR, VARCHAR)",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "PROCEDURE",
+    "name": "ECOMMERCE_DB.ORCHESTRATION.SP_RUN_CURATED_PIPELINE(VARCHAR)",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "CREATE STAGE",
+    "granted_on": "SCHEMA",
+    "name": "ECOMMERCE_DB.CDC",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "SCHEMA",
+    "name": "ECOMMERCE_DB.CDC",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "SCHEMA",
+    "name": "ECOMMERCE_DB.ORCHESTRATION",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "SCHEMA",
+    "name": "ECOMMERCE_DB.PROCESSED",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "INSERT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.BATCH_MANIFEST",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.BATCH_MANIFEST",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "INSERT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.BATCH_RECEIPTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.BATCH_RECEIPTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "UPDATE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.BATCH_RECEIPTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.JSON_LANDING",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.MANIFEST_LANDING",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "INSERT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.MANIFEST_STRUCTURED_LANDING",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.MANIFEST_STRUCTURED_LANDING",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "TRUNCATE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.MANIFEST_STRUCTURED_LANDING",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "INSERT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.PARSED_EVENTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.PARSED_EVENTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "UPDATE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.PARSED_EVENTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "INSERT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.RAW_EVENTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.RAW_EVENTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.TABLE_CONFIG",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "INSERT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.TEXT_LANDING",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.TEXT_LANDING",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "TRUNCATE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.TEXT_LANDING",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.CDC.TEXT_LANDING_TEST_BACKUP",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "DELETE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.CUSTOMERS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "INSERT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.CUSTOMERS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.CUSTOMERS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "UPDATE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.CUSTOMERS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "DELETE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.DELIVERY",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "INSERT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.DELIVERY",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.DELIVERY",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "UPDATE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.DELIVERY",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "DELETE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.ORDERS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "INSERT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.ORDERS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.ORDERS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "UPDATE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.ORDERS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "DELETE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.ORDER_ITEMS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "INSERT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.ORDER_ITEMS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.ORDER_ITEMS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "UPDATE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.ORDER_ITEMS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "DELETE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.PAYMENTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "INSERT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.PAYMENTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.PAYMENTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "UPDATE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.PAYMENTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "DELETE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.PRODUCTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "INSERT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.PRODUCTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.PRODUCTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "UPDATE",
+    "granted_on": "TABLE",
+    "name": "ECOMMERCE_DB.PROCESSED.PRODUCTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.CDC.VW_CDC_BATCH_SUMMARY",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.CDC.VW_CDC_BUSINESS_RULES",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.CDC.VW_CDC_COLUMN_MAPPING",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.CDC.VW_CDC_DATA_QUALITY",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.CDC.VW_CDC_LANDING_EVENTS",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.CDC.VW_CDC_MANIFEST_RECONCILIATION",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.CDC.VW_CDC_PRODUCTION_COLUMN_MAPPING",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.CDC.VW_CDC_PRODUCTION_SQL_TEMPLATES",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.CDC.VW_CDC_REFERENTIAL_INTEGRITY",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.CDC.VW_CDC_SQL_TEMPLATES",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "SELECT",
+    "granted_on": "VIEW",
+    "name": "ECOMMERCE_DB.ORCHESTRATION.VW_CURATED_RUN_HISTORY",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  },
+  {
+    "privilege": "USAGE",
+    "granted_on": "WAREHOUSE",
+    "name": "ECOMMERCE_WH",
+    "grantee_name": "ECOMMERCE_ETL_ROLE",
+    "grant_option": "false"
+  }
+]

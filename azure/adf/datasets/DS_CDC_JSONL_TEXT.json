@@ -1,0 +1,50 @@
+{
+  "name": "DS_CDC_JSONL_TEXT",
+  "properties": {
+    "additionalProperties": null,
+    "annotations": [],
+    "columnDelimiter": "\t",
+    "compressionCodec": null,
+    "compressionLevel": null,
+    "description": null,
+    "encodingName": "UTF-8",
+    "escapeChar": "",
+    "firstRowAsHeader": false,
+    "folder": null,
+    "linkedServiceName": {
+      "parameters": null,
+      "referenceName": "LS_ADLS_ECOMMERCE",
+      "type": "LinkedServiceReference"
+    },
+    "location": {
+      "additionalProperties": null,
+      "fileName": {
+        "type": "Expression",
+        "value": "@dataset().p_file_name"
+      },
+      "fileSystem": "incremental",
+      "folderPath": {
+        "type": "Expression",
+        "value": "@dataset().p_folder_path"
+      },
+      "type": "AzureBlobFSLocation"
+    },
+    "nullValue": null,
+    "parameters": {
+      "p_file_name": {
+        "defaultValue": null,
+        "type": "string"
+      },
+      "p_folder_path": {
+        "defaultValue": null,
+        "type": "string"
+      }
+    },
+    "quoteChar": "",
+    "rowDelimiter": "\n",
+    "schema": [],
+    "structure": null,
+    "type": "DelimitedText"
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

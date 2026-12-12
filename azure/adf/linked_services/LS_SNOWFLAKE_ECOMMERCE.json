@@ -1,0 +1,27 @@
+{
+  "name": "LS_SNOWFLAKE_ECOMMERCE",
+  "properties": {
+    "accountIdentifier": "KTZHEKI-BP53581",
+    "additionalProperties": null,
+    "annotations": [],
+    "authenticationType": "Basic",
+    "clientId": null,
+    "clientSecret": null,
+    "connectVia": null,
+    "database": "ECOMMERCE_DB",
+    "description": null,
+    "encryptedCredential": "<CONFIGURE_SECURELY>",
+    "host": null,
+    "parameters": null,
+    "password": null,
+    "privateKey": null,
+    "privateKeyPassphrase": null,
+    "scope": null,
+    "tenantId": null,
+    "type": "SnowflakeV2",
+    "user": "<CONFIGURE_ENVIRONMENT>",
+    "version": "1.1",
+    "warehouse": "ECOMMERCE_WH"
+  },
+  "type": "Microsoft.DataFactory/factories/linkedservices"
+}
